@@ -19,6 +19,7 @@ import { contro } from '../controls'
 import { gameAdditionalState, miscUiState } from '../globalState'
 import { options } from '../optionsStorage'
 import { lastConnectOptions } from '../appStatus'
+import { platformManager } from '../PlatformManager'
 import Minimap, { DisplayMode } from './Minimap'
 import { ChunkInfo, DrawerAdapter, MapUpdates, MinimapDrawer } from './MinimapDrawer'
 import { useIsModalActive } from './utilsApp'
@@ -109,7 +110,7 @@ export class DrawerAdapterImpl extends TypedEventEmitter<MapUpdates> implements 
     if (localServer) {
       this.overwriteWarps(localServer.warps)
     } else {
-      const storageWarps = localStorage.getItem(`warps: ${lastConnectOptions.value?.server ?? 'server'} ${lastConnectOptions.value?.username ?? 'username'}`)
+      const storageWarps = platformManager.storage.get(`warps: ${lastConnectOptions.value?.server ?? 'server'} ${lastConnectOptions.value?.username ?? 'username'}`)
       this.overwriteWarps(JSON.parse(storageWarps ?? '[]'))
     }
     this.isOldVersion = versionToNumber(bot.version) < versionToNumber('1.13')
@@ -169,9 +170,9 @@ export class DrawerAdapterImpl extends TypedEventEmitter<MapUpdates> implements 
       // type suppressed until server is updated. It works fine
       void (localServer as any).setWarp(warp, remove)
     } else if (remove) {
-      localStorage.removeItem(`warps: ${bot.username} ${lastConnectOptions.value!.server}`)
+      platformManager.storage.remove(`warps: ${bot.username} ${lastConnectOptions.value!.server}`)
     } else {
-      localStorage.setItem(`warps: ${bot.username} ${lastConnectOptions.value!.server}`, JSON.stringify(this.warps))
+      platformManager.storage.set(`warps: ${bot.username} ${lastConnectOptions.value!.server}`, JSON.stringify(this.warps))
     }
     this.emit('updateWarps')
   }

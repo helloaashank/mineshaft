@@ -149,6 +149,8 @@ const appConfig = defineConfig({
         ]
     },
     output: {
+        // Relative paths so the build is self-contained for portal iframes.
+        assetPrefix: './',
         externals: [
             'sharp'
         ],

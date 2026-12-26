@@ -8,6 +8,7 @@ import { haveDirectoryPicker } from '../utils'
 import { setLoadingScreenStatus } from '../appStatus'
 import { exportWorld } from '../builtinCommands'
 import Singleplayer, { WorldProps } from './Singleplayer'
+import { platformManager } from '../PlatformManager'
 import { useIsModalActive } from './utilsApp'
 import { showOptionsModal } from './SelectOption'
 import Input from './Input'
@@ -37,7 +38,7 @@ const LOCAL_WORLDS_FLAG = 'hasLocalWorlds'
 /** remembered whether local worlds exist (the list updates it on every read, creating a world sets it): reading the folder on click took ~400 ms on a slow CPU */
 export const setHasLocalWorlds = (has: boolean) => {
   try {
-    localStorage.setItem(LOCAL_WORLDS_FLAG, has ? '1' : '0')
+    platformManager.storage.set(LOCAL_WORLDS_FLAG, has ? '1' : '0')
   } catch {}
 }
 
@@ -45,7 +46,7 @@ export const setHasLocalWorlds = (has: boolean) => {
 export const knownNoLocalWorlds = () => {
   if (worldsProxy.selectedProvider !== 'local') return false
   try {
-    return localStorage.getItem(LOCAL_WORLDS_FLAG) === '0'
+    return platformManager.storage.get(LOCAL_WORLDS_FLAG) === '0'
   } catch {
     return false
   }

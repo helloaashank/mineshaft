@@ -18,6 +18,7 @@ import ButtonWithTooltip from './ButtonWithTooltip'
 import { pixelartIcons } from './PixelartIcon'
 import useLongPress from './useLongPress'
 import { withInjectableUi } from './extendableSystem'
+import { platformManager } from '../PlatformManager'
 
 type Action = (e: React.MouseEvent<HTMLButtonElement>) => void
 
@@ -56,7 +57,7 @@ const MainMenuBase = ({
     const configSplashFromApp = appConfig?.splashText
     const isRemote = configSplashFromApp && isRemoteSplashText(configSplashFromApp)
     const sourceKey = isRemote ? configSplashFromApp : (configSplashFromApp || '')
-    const storedSourceKey = localStorage.getItem('minecraft_splash_url')
+    const storedSourceKey = platformManager.storage.get('minecraft_splash_url')
 
     if (storedSourceKey !== sourceKey) {
       clearSplashCache()

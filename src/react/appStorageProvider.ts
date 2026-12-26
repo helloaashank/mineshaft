@@ -5,11 +5,11 @@ import { AppConfig } from '../appConfig'
 import { CustomCommand } from './KeybindingsCustom'
 import { AuthenticatedAccount } from './serversStorage'
 import type { BaseServerInfo } from './AddServerOrConnect'
+import { platformManager } from '../PlatformManager'
 
 // when opening html file locally in browser, localStorage is shared between all ever opened html files, so we try to avoid conflicts
 const localStoragePrefix = process.env?.SINGLE_FILE_BUILD ? 'minecraft-web-client:' : ''
 const cookiePrefix = process.env.COOKIE_STORAGE_PREFIX || ''
-const { localStorage } = window
 const migrateRemoveLocalStorage = false
 
 export interface SavedProxiesData {
@@ -122,7 +122,7 @@ const detectStorageConflicts = (): StorageConflict[] => {
 
   for (const key of cookieStoreKeys) {
     const localStorageKey = `${localStoragePrefix}${key}`
-    const localStorageValue = localStorage.getItem(localStorageKey)
+    const localStorageValue = platformManager.storage.get(localStorageKey)
     const cookieValue = getCookieValue(key)
 
     if (localStorageValue && cookieValue) {
@@ -130,7 +130,7 @@ const detectStorageConflicts = (): StorageConflict[] => {
         const localParsed = JSON.parse(localStorageValue)
         const cookieParsed = JSON.parse(cookieValue)
 
-        if (localStorage.getItem(`${localStorageKey}:migrated`)) {
+        if (platformManager.storage.get(`${localStorageKey}:migrated`)) {
           continue
         }
 
@@ -182,8 +182,8 @@ const showStorageConflictModal = () => {
 }
 
 const migrateLegacyData = () => {
-  const proxies = localStorage.getItem('proxies')
-  const selectedProxy = localStorage.getItem('selectedProxy')
+  const proxies = platformManager.storage.get('proxies')
+  const selectedProxy = platformManager.storage.get('selectedProxy')
   if (proxies && selectedProxy) {
     appStorage.proxiesData = {
       proxies: JSON.parse(proxies),
@@ -191,18 +191,18 @@ const migrateLegacyData = () => {
     }
   }
 
-  const username = localStorage.getItem('username')
+  const username = platformManager.storage.get('username')
   if (username && !username.startsWith('"')) {
     appStorage.username = username
   }
 
-  const serversHistoryLegacy = localStorage.getItem('serverConnectionHistory')
+  const serversHistoryLegacy = platformManager.storage.get('serverConnectionHistory')
   if (serversHistoryLegacy) {
     appStorage.serversHistory = JSON.parse(serversHistoryLegacy)
   }
-  localStorage.removeItem('proxies')
-  localStorage.removeItem('selectedProxy')
-  localStorage.removeItem('serverConnectionHistory')
+  platformManager.storage.remove('proxies')
+  platformManager.storage.remove('selectedProxy')
+  platformManager.storage.remove('serverConnectionHistory')
 }
 
 const defaultStorageData: StorageData = {
@@ -258,7 +258,7 @@ const shouldUseCookieStorage = () => {
     return false
   }
 
-  const localStorageValue = localStorage.getItem(`${localStoragePrefix}cookieStorage`)
+  const localStorageValue = platformManager.storage.get(`${localStoragePrefix}cookieStorage`)
   if (localStorageValue === null) {
     return appStorage.cookieStorage === true
   }
@@ -297,7 +297,7 @@ const restoreStorageData = () => {
 
     // Fallback to localStorage if no cookie value found
     if (storedValue === null) {
-      storedValue = localStorage.getItem(prefixedKey) ?? (aliasedKey ? localStorage.getItem(aliasedKey) : null)
+      storedValue = platformManager.storage.get(prefixedKey) ?? (aliasedKey ? platformManager.storage.get(aliasedKey) : null)
       usingLocalStorageValue = true
     }
 
@@ -331,11 +331,11 @@ const restoreStorageData = () => {
 const markLocalStorageAsMigrated = (key: keyof StorageData) => {
   const localStorageKey = `${localStoragePrefix}${key}`
   if (migrateRemoveLocalStorage) {
-    localStorage.removeItem(localStorageKey)
+    platformManager.storage.remove(localStorageKey)
     return
   }
 
-  localStorage.setItem(`${localStorageKey}:migrated`, 'true')
+  platformManager.storage.set(`${localStorageKey}:migrated`, 'true')
 }
 
 const saveKey = (key: keyof StorageData) => {
@@ -374,9 +374,9 @@ const saveKey = (key: keyof StorageData) => {
   if (useLocalStorage) {
     // Save to localStorage
     if (value === undefined) {
-      localStorage.removeItem(prefixedKey)
+      platformManager.storage.remove(prefixedKey)
     } else {
-      localStorage.setItem(prefixedKey, JSON.stringify(value))
+      platformManager.storage.set(prefixedKey, JSON.stringify(value))
     }
   }
 }
@@ -394,10 +394,14 @@ export const resetAppStorage = () => {
     appStorage[key as keyof StorageData] = defaultStorageData[key as keyof StorageData]
   }
 
-  for (const key of Object.keys(localStorage)) {
-    if (key.startsWith(localStoragePrefix)) {
-      localStorage.removeItem(key)
+  try {
+    for (const key of Object.keys(window.localStorage)) {
+      if (key.startsWith(localStoragePrefix)) {
+        platformManager.storage.remove(key)
+      }
     }
+  } catch {
+    // restricted iframe: skip enumeration
   }
 
   if (!shouldUseCookieStorage()) return
@@ -419,7 +423,7 @@ export const resolveStorageConflicts = (useLocalStorage: boolean) => {
     // Remove localStorage data and continue using cookie storage
     for (const conflict of storageConflicts) {
       const prefixedKey = `${localStoragePrefix}${conflict.key}`
-      localStorage.removeItem(prefixedKey)
+      platformManager.storage.remove(prefixedKey)
     }
   }
 

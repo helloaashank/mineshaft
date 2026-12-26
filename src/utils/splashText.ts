@@ -1,3 +1,5 @@
+import { platformManager } from '../PlatformManager'
+
 const MAX_WORDS = 5
 const HTTPS_REGEX = /^https?:\/\//
 const TIMEOUT_MS = 5000
@@ -51,17 +53,17 @@ export const loadRemoteSplashText = async (url: string): Promise<string> => {
 }
 
 export const cacheSourceUrl = (url: string): void => {
-  localStorage.setItem(SPLASH_URL_KEY, url)
+  platformManager.storage.set(SPLASH_URL_KEY, url)
 }
 
 export const clearSplashCache = (): void => {
-  localStorage.removeItem(SPLASH_CACHE_KEY)
+  platformManager.storage.remove(SPLASH_CACHE_KEY)
 }
 
 export const getCachedSplashText = (): string | null => {
-  return localStorage.getItem(SPLASH_CACHE_KEY)
+  return platformManager.storage.get(SPLASH_CACHE_KEY)
 }
 
 export const cacheSplashText = (text: string): void => {
-  localStorage.setItem(SPLASH_CACHE_KEY, text)
+  platformManager.storage.set(SPLASH_CACHE_KEY, text)
 }

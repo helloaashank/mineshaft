@@ -2,6 +2,17 @@ import { saveServer } from './flyingSquidUtils'
 import { isGameActive, activeModalStack } from './globalState'
 import { options } from './optionsStorage'
 import { isInRealGameSession } from './utils'
+import { unlockAudio } from './basicSounds'
+
+// Unlock Web Audio on the first user interaction (required by browsers).
+let audioUnlocked = false
+const unlockAudioOnce = () => {
+  if (audioUnlocked) return
+  audioUnlocked = true
+  unlockAudio()
+}
+document.addEventListener('pointerdown', unlockAudioOnce, { once: true })
+document.addEventListener('keydown', unlockAudioOnce, { once: true })
 
 window.addEventListener('unload', (e) => {
   if (!window.justReloaded) {

@@ -156,6 +156,32 @@ export function changeVolumeOfCurrentlyPlayingSounds (newVolume: number, newMusi
   }
 }
 
+export function unlockAudio () {
+  try {
+    audioContext ??= new window.AudioContext()
+    if (audioContext.state === 'suspended') void audioContext.resume()
+  } catch (err) {
+    // ignore - browsers may block before a user gesture
+  }
+}
+
+export function suspendAudio () {
+  try {
+    if (audioContext && audioContext.state === 'running') void audioContext.suspend()
+  } catch (err) {
+    // ignore
+  }
+}
+
+export function resumeAudio () {
+  try {
+    if (audioContext && audioContext.state === 'suspended') void audioContext.resume()
+    else unlockAudio()
+  } catch (err) {
+    // ignore
+  }
+}
+
 subscribeKey(options, 'volume', () => {
   changeVolumeOfCurrentlyPlayingSounds(options.volume, options.musicVolume)
 })

@@ -13,6 +13,7 @@ import { withInjectableUi } from './extendableSystem'
 import { useTypingIndicatorText } from './useTypingIndicatorText'
 import { showAutoFillLoginModal } from './AutoFillLoginModal'
 import { findServerPassword } from './serversStorage'
+import { platformManager } from '../PlatformManager'
 
 export type Message = {
   parts: MessageFormatPart[],
@@ -124,7 +125,7 @@ const ChatBase = ({
   const [isInputFocused, setIsInputFocused] = useState(false)
   const [preservedInputValue, setPreservedInputValue] = useState('')
   const [inputKey, setInputKey] = useState(0)
-  const pingHistoryRef = useRef(JSON.parse(window.localStorage.pingHistory || '[]'))
+  const pingHistoryRef = useRef(JSON.parse(platformManager.storage.get('pingHistory') || '[]'))
 
   const [autoFillHint, setAutoFillHint] = useState<'login' | 'register' | 'changepassword' | 'unregister' | null>(null)
 
@@ -222,7 +223,7 @@ const ChatBase = ({
     if (item.startsWith('@')) {
       const newHistory = [item, ...pingHistoryRef.current.filter((x: string) => x !== item)].slice(0, 10)
       pingHistoryRef.current = newHistory
-      window.localStorage.pingHistory = JSON.stringify(newHistory)
+      platformManager.storage.set('pingHistory', JSON.stringify(newHistory))
     }
     chatInput.current.focus()
   }

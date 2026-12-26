@@ -1050,7 +1050,8 @@ addEventListener('mousedown', async (e) => {
 
   if ((e.target as HTMLElement).matches?.('#VRButton')) return
   if (!isInRealGameSession() && !(e.target as HTMLElement).id.includes('ui-root')) return
-  void pointerLock.requestPointerLock()
+  // Only request Pointer Lock on real user clicks, not synthetic (touch) events.
+  if (e.isTrusted) void pointerLock.requestPointerLock()
   if (!bot) return
   getThreeJsRendererMethods()?.onPageInteraction()
   // wheel click

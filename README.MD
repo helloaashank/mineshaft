@@ -1,6 +1,6 @@
 # Mineshaft
 
-A voxel game client running in the browser. A vanilla-compatible client and integrated server packaged into a single web app.
+A voxel game running in the browser. A single-player game packaged as a single web app.
 
 For building the project yourself and contributing, see [CONTRIBUTING.md](./CONTRIBUTING.md). For the tech stack, see [TECH.md](./TECH.md).
 

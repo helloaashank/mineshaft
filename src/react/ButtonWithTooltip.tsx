@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useFloating, arrow, FloatingArrow, offset as offsetMiddleware, Placement } from '@floating-ui/react'
 import Button from './Button'
+import { platformManager } from '../PlatformManager'
 
 interface Props extends React.ComponentProps<typeof Button> {
   initialTooltip: {
@@ -17,13 +18,13 @@ const GAP = 0
 
 export default ({ initialTooltip, alwaysTooltip, ...args }: Props) => {
   const { localStorageKey = 'firstTimeTooltip', offset = 0 } = initialTooltip
-  const [showTooltips, setShowTooltips] = useState(alwaysTooltip || (localStorageKey ? localStorage[localStorageKey] !== 'false' : true))
+  const [showTooltips, setShowTooltips] = useState(alwaysTooltip || (localStorageKey ? platformManager.storage.get(localStorageKey) !== 'false' : true))
 
   useEffect(() => {
     let timeout
     function hide () {
       if (!localStorageKey) return
-      localStorage[localStorageKey] = 'false'
+      platformManager.storage.set(localStorageKey, 'false')
       setShowTooltips(false)
     }
     if (showTooltips && localStorageKey) {

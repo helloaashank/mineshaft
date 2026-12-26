@@ -9,6 +9,7 @@ import './entities'
 import './mineflayer/scoreboardCompat'
 import customChannels from './customChannels'
 import './globalDomListeners'
+import { platformManager } from './PlatformManager'
 import './displayRotation'
 import './mineflayer/maps'
 import './mineflayer/cameraShake'
@@ -115,6 +116,9 @@ import { FORBIDDEN_VERSION_THRESHOLD } from './supportedVersions.mjs'
 import { Vec3 } from 'vec3'
 
 window.debug = debug
+
+// Portal SDK: mark loading start as early as possible.
+platformManager.loadingStart()
 
 // ACTUAL CODE
 
@@ -893,12 +897,12 @@ export async function connect (connectOptions: ConnectOptions) {
       progress.setMessage('Placing blocks (starting viewer)')
       beginLoadingStage('viewer')
       if (!connectOptions.worldStateFileContents || connectOptions.worldStateFileContents.length < 3 * 1024 * 1024) {
-        localStorage.lastConnectOptions = JSON.stringify(connectOptions)
+        platformManager.storage.set('lastConnectOptions', JSON.stringify(connectOptions))
         if (process.env.NODE_ENV === 'development' && !localStorage.lockUrl && !location.search.slice(1).length) {
           lockUrl()
         }
       } else {
-        localStorage.removeItem('lastConnectOptions')
+        platformManager.storage.remove('lastConnectOptions')
       }
       connectOptions.onSuccessfulPlay?.()
       if (singleplayer && connectOptions.startPosition) {
@@ -1002,6 +1006,7 @@ export async function connect (connectOptions: ConnectOptions) {
       miscUiState.gameLoaded = true
       miscUiState.loadedServerIndex = connectOptions.serverIndex ?? ''
       customEvents.emit('gameLoaded')
+      platformManager.gameplayStart()
 
       // Test iOS Safari crash by creating memory pressure
       if (appQueryParams.testIosCrash) {
@@ -1119,8 +1124,8 @@ const maybeEnterGame = () => {
     }
   }
 
-  if (appQueryParams.reconnect && localStorage.lastConnectOptions && process.env.NODE_ENV === 'development') {
-    const lastConnect = JSON.parse(localStorage.lastConnectOptions ?? {})
+     if (appQueryParams.reconnect && platformManager.storage.get('lastConnectOptions') && process.env.NODE_ENV === 'development') {
+         const lastConnect = JSON.parse(platformManager.storage.get('lastConnectOptions') ?? '{}')
     return waitForConfigFsLoad(async () => {
       void connect({
         botVersion: appQueryParams.version ?? undefined,
@@ -1253,6 +1258,7 @@ if (initialLoader) {
   }, 1000)
 }
 window.pageLoaded = true
+platformManager.loadingStop()
 
 if (!isPlayground) {
   appViewer.waitBackendLoadPromises.push(appStartup())

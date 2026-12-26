@@ -1,4 +1,5 @@
 import { options } from '../../optionsStorage'
+import { platformManager } from '../../PlatformManager'
 import { activeModalStack } from '../../globalState'
 import { FrameStats, buildPerfReport, perfStatsOptOutReason, type OptOutReason, type Phase } from './frameStats'
 
@@ -35,10 +36,10 @@ export const isPerfStatsOn = (): boolean => false
 /** A random id of this browser profile, made on first use. Not linked to the player name; "Remove all data" deletes it. */
 const getInstallId = (): string | undefined => {
   try {
-    let id = localStorage.getItem(INSTALL_ID_KEY)
+    let id = platformManager.storage.get(INSTALL_ID_KEY)
     if (!id) {
       id = crypto.randomUUID()
-      localStorage.setItem(INSTALL_ID_KEY, id)
+      platformManager.storage.set(INSTALL_ID_KEY, id)
     }
     return id
   } catch {

@@ -27,6 +27,7 @@ import { downloadPacketsReplay, packetsRecordingState } from '../packetsReplay/p
 import { options } from '../optionsStorage'
 import { joinVoiceChat, leaveVoiceChat } from '../voice/voiceChat'
 import { useIsModalActive } from './utilsApp'
+import { platformManager } from '../PlatformManager'
 import { showOptionsModal } from './SelectOption'
 import Button from './Button'
 import Screen from './Screen'
@@ -169,6 +170,7 @@ export default () => {
   const handlePointerLockChange = () => {
     if (!pointerLock.hasPointerLock && activeModalStack.length === 0) {
       showModal({ reactType: 'pause-screen' })
+      platformManager.gameplayStop()
     }
   }
 
@@ -182,6 +184,7 @@ export default () => {
 
   const onReturnPress = () => {
     hideModal({ reactType: 'pause-screen' })
+    platformManager.gameplayStart()
   }
 
   const clickWebShareButton = async () => {

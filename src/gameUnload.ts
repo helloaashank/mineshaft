@@ -1,5 +1,6 @@
 import { subscribe } from 'valtio'
 import { miscUiState } from './globalState'
+import { platformManager } from './PlatformManager'
 
 let toCleanup = [] as Array<() => void>
 
@@ -13,5 +14,6 @@ subscribe(miscUiState, () => {
       func()
     }
     toCleanup = []
+    platformManager.gameplayStop()
   }
 })
