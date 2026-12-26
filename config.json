@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "defaultHost": "<from-proxy>",
+  "defaultProxy": "https://proxy.__GAME_DOMAIN__",
+  "defaultProxies": [
+    "https://proxy.__GAME_DOMAIN__"
+  ],
+  "mapsProvider": "https://maps.__GAME_DOMAIN__/",
+  "skinTexturesProxy": "",
+  "p2pRelayServer": "wss://p2p.__GAME_DOMAIN__",
+  "rightSideText": "A Minicraft client in the browser!",
+  "splashText": "Mind the bugs and have fun!",
+  "splashTextFallback": "Welcome!",
+  "mobileButtons": [
+    {
+      "action": "general.selectItem",
+      "actionHold": "",
+      "label": "S"
+    },
+    {
+      "action": "general.debugOverlay",
+      "actionHold": "general.debugOverlayHelpMenu",
+      "label": "F3"
+    },
+    {
+      "action": "general.playersList",
+      "actionHold": "",
+      "icon": "pixelarticons:users",
+      "label": "TAB"
+    },
+    {
+      "action": "general.chat",
+      "actionHold": "",
+      "label": ""
+    },
+    {
+      "action": "ui.pauseMenu",
+      "actionHold": "",
+      "label": ""
+    }
+  ]
+}

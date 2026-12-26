@@ -1,0 +1,107 @@
+.root {
+    --top-offset: 30px;
+}
+
+.game-title {
+    position: fixed;
+    top: var(--top-offset);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.game-title .game-title-text {
+    display: block;
+    position: relative;
+    padding: 6px 14px;
+    color: #fff;
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow: 3px 3px #1f1f1f;
+    background: rgba(0, 0, 0, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.splash {
+    position: absolute;
+    top: 34px;
+    left: 100%;
+    margin-left: 4px;
+    color: #ff0;
+    transform: translate(-50%, -50%) rotateZ(-20deg) scale(1);
+    width: max-content;
+    text-shadow: 1px 1px #220;
+    font-size: 10px;
+    animation: splashAnim 400ms infinite alternate linear;
+}
+
+@keyframes splashAnim {
+    to {
+        transform: translate(-50%, -50%) rotateZ(-20deg) scale(1.07);
+    }
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px 0;
+    position: fixed;
+    top: calc(25% + var(--top-offset) + 18px);
+    left: 50%;
+    width: 200px;
+    transform: translate(-50%);
+}
+
+.menu-row {
+    display: flex;
+    flex-direction: row;
+    gap: 0 4px;
+    width: 100%;
+}
+
+.bottom-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: absolute;
+    bottom: -1px;
+    left: 1px;
+    width: calc(100% - 2px);
+    color: white;
+    text-shadow: 1px 1px #222;
+    font-size: 10px;
+    padding-left: calc(env(safe-area-inset-left) / 2);
+}
+
+.product-info {
+}
+
+.product-description {
+    display: flex;
+    flex-direction: column;
+    gap: 3;
+    align-items: flex-end;
+    text-align: right;
+    padding-right: calc(env(safe-area-inset-right) / 2);
+}
+
+.product-link {
+    display: flex;
+    gap: 2;
+    justify-content: flex-end;
+}
+
+@media only screen and (max-height: 420px) {
+    .root {
+        --top-offset: 10px
+    }
+}
+
+.maps-provider {
+    position: fixed;
+    top: 5px;
+    left: 5px;
+}

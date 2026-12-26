@@ -1,0 +1,52 @@
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-size: 10px;
+  color: #fff;
+  text-shadow: 1px 1px #222;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkboxBox {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 2px solid #8a8a8a;
+  background: #2b2b2b;
+  position: relative;
+}
+
+.checkboxBox.hover {
+  border-color: #fff;
+}
+
+.checkboxBox.checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 7px;
+  height: 7px;
+  background: #7cff6b;
+}
+
+.checkbox input:focus-visible + .checkboxBox {
+  outline: 1px solid #fff;
+}
+
+.disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.checkboxLabel {
+  line-height: 1;
+}
