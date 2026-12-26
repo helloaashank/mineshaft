@@ -1,5 +1,5 @@
 {
-  "name": "minicraft",
+  "name": "mineshaft",
   "version": "0.0.0-dev",
   "description": "A voxel game client running in a browser",
   "scripts": {

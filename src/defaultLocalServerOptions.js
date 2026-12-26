@@ -1,5 +1,5 @@
 module.exports = {
-  'motd': 'A Minicraft Server \nRunning flying-squid',
+  'motd': 'A Mineshaft Server \nRunning flying-squid',
   // host: '',
   // eslint-disable-next-line unicorn/numeric-separators-style
   'port': 25565,

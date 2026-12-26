@@ -313,7 +313,7 @@ export default () => {
     if (isModalActive) {
       if (appStorage.firstModsPageVisit) {
         appStorage.firstModsPageVisit = false
-        const defaultRepo = '__GAME_ORG__/minicraft-mods'
+        const defaultRepo = '__GAME_ORG__/mineshaft-mods'
         void fetchRepository(defaultRepo, defaultRepo)
       }
       void getAllModsDisplayList().then(mods => {

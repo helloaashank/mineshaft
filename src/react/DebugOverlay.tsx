@@ -195,7 +195,7 @@ const DebugOverlayBase = () => {
 
   return <>
     <div className={`debug-left-side ${styles['debug-left-side']}`}>
-      <p>Minicraft ({bot.version})</p>
+      <p>Mineshaft ({bot.version})</p>
       {appViewer.backend?.getDebugOverlay?.().entitiesString && <p>E: {appViewer.backend.getDebugOverlay().entitiesString}</p>}
       <p>{dimension}</p>
       <div className={styles.empty} />

@@ -175,7 +175,7 @@ export const collectBugReportInfo = (): BugReportInfo => {
 }
 
 export const openGithubBugReport = () => {
-  window.open(buildBugReportUrl(process.env.GITHUB_URL ?? 'https://github.com/__GAME_ORG__/minicraft', collectBugReportInfo()), '_blank')
+  window.open(buildBugReportUrl(process.env.GITHUB_URL ?? 'https://github.com/__GAME_ORG__/mineshaft', collectBugReportInfo()), '_blank')
 }
 
 export const openEmailBugReport = () => {

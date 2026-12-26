@@ -292,7 +292,7 @@ export class PlayerStateControllerMain {
 
     // do not attach on app load since we are not connected yet
     window.hello = () => {
-      console.log(`Hey, ${bot.username}! Welcome to Minicraft.`)
+      console.log(`Hey, ${bot.username}! Welcome to Mineshaft.`)
     }
   }
 

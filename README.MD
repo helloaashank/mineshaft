@@ -1,4 +1,4 @@
-# Minicraft
+# Mineshaft
 
 A voxel game client running in the browser. A vanilla-compatible client and integrated server packaged into a single web app.
 

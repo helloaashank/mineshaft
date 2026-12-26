@@ -1,15 +1,15 @@
-# Minicraft React
+# Mineshaft React
 
-React UI components extracted from the Minicraft project.
+React UI components extracted from the Mineshaft project.
 
 ```bash
-pnpm i minicraft-react
+pnpm i mineshaft-react
 ```
 
 ## Usage
 
 ```jsx
-import { Scoreboard } from 'minicraft-react'
+import { Scoreboard } from 'mineshaft-react'
 
 const App = () => {
   return (

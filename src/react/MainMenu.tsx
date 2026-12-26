@@ -132,7 +132,7 @@ const MainMenuBase = ({
     <div className={styles.root}>
       <div className={styles['game-title']}>
         <div className={styles['game-title-text']}>
-          Minicraft
+          Mineshaft
           <span className={styles.splash}>{splashText}</span>
         </div>
       </div>
@@ -205,7 +205,7 @@ const MainMenuBase = ({
               clip: 'rect(1px, 1px, 1px, 1px)',
               whiteSpace: 'nowrap'
             }}>
-              Minicraft
+              Mineshaft
             </span>
 
             {appConfig?.rightSideText} {versionStatus}

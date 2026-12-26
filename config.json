@@ -8,7 +8,7 @@
   "mapsProvider": "https://maps.__GAME_DOMAIN__/",
   "skinTexturesProxy": "",
   "p2pRelayServer": "wss://p2p.__GAME_DOMAIN__",
-  "rightSideText": "A Minicraft client in the browser!",
+  "rightSideText": "A Mineshaft client in the browser!",
   "splashText": "Mind the bugs and have fun!",
   "splashTextFallback": "Welcome!",
   "mobileButtons": [

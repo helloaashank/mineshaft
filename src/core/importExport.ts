@@ -31,8 +31,8 @@ export const importData = async () => {
     const text = await file.text()
     const data = JSON.parse(text)
 
-    if (!data._about?.includes('Minicraft')) {
-      const doContinue = confirm('This file does not appear to be a Minicraft profile. Continue anyway?')
+    if (!data._about?.includes('Mineshaft')) {
+      const doContinue = confirm('This file does not appear to be a Mineshaft profile. Continue anyway?')
       if (!doContinue) return
     }
 
@@ -188,7 +188,7 @@ export const exportData = async () => {
   })
   const fileName = `${data.profileName ? `${data.profileName}-` : ''}web-client-profile.json`
   const json: ExportedFile = {
-    _about: 'Minicraft (__GAME_DOMAIN__) Profile',
+    _about: 'Mineshaft (__GAME_DOMAIN__) Profile',
     ...data.exportSettings ? {
       options: getChangedSettings(),
     } : {},

@@ -28,7 +28,7 @@ const fixtures: Record<string, BenchmarkFixture> = {
     urlDir: ['https://bucket.__GAME_DOMAIN__/sample-world/map-index.json'],
   },
   replay: {
-    replayFileUrl: 'https://raw.githubusercontent.com/__GAME_ORG__/minicraft-replays/refs/heads/main/sample.worldstate.txt',
+    replayFileUrl: 'https://raw.githubusercontent.com/__GAME_ORG__/mineshaft-replays/refs/heads/main/sample.worldstate.txt',
   },
 }
 

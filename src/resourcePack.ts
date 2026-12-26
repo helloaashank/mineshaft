@@ -517,7 +517,7 @@ export const installBundledResourcePack = async () => {
     const res = await fetch('./faithful-pack.zip')
     if (!res.ok) return
           const buffer = await res.arrayBuffer()
-      await installResourcepackPack(buffer, createFullScreenProgressReporter(), 'Minicraft pack', 'default', true)
+      await installResourcepackPack(buffer, createFullScreenProgressReporter(), 'Mineshaft pack', 'default', true)
   } catch (err) {
     console.warn('Bundled resource pack was not installed', err)
   }

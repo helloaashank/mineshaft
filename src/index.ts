@@ -612,7 +612,7 @@ export async function connect (connectOptions: ConnectOptions) {
       await downloadMcData(finalVersion)
     }
 
-    const brand = clientDataStream ? 'minicraft' : undefined
+    const brand = clientDataStream ? 'mineshaft' : undefined
     beginLoadingStage('connect')
     bot = mineflayer.createBot({
       host: server.host,
