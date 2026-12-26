@@ -92,7 +92,7 @@ jobs:
         run: vercel build --token=${{ secrets.VERCEL_TOKEN }}
         env:
           CONFIG_JSON_SOURCE: BUNDLED
-          LOCAL_CONFIG_FILE: config.mcraft-only.json
+          LOCAL_CONFIG_FILE: .github/config.mcraft-only.json
           CONFIG_JSON: ${{ steps.pr-config.outputs.configJson }}
       - name: Write pr redirect index.html
         run: |

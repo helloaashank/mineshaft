@@ -639,7 +639,7 @@ export default () => {
   }, [model?.models])
 
   useEffect(() => {
-    // Steve/player model is handled declaratively by <PlayerModelCanvas> in the JSX below.
+    // The player model is handled declaratively by <PlayerModelCanvas> in the JSX below.
     // This effect only manages the Three.js scene for GLTF/OBJ external models.
     if (!model || !containerRef.current || model.steveModelSkin !== undefined) return
 

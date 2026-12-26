@@ -117,7 +117,8 @@ import { Vec3 } from 'vec3'
 
 window.debug = debug
 
-// Portal SDK: mark loading start as early as possible.
+// Portal SDK: initialize as early as possible, then mark loading start.
+void platformManager.init()
 platformManager.loadingStart()
 
 // ACTUAL CODE

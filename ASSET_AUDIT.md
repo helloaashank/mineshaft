@@ -290,3 +290,36 @@ Results:
   upstream repository. See section 5.
 - The app installed the pack on first load and can be reopened with the menu
   available; clear site data to repeat the first-load pack install.
+
+## 7. Portal QA re-check
+
+Re-verified the asset state for portal submission:
+
+- `assets/` was listed file by file. It contains only own or VoxeLibre-derived
+  media (panorama and loading backgrounds, generated GUI icon sheets, effect
+  icons, destroy-stage frames, `button_click.mp3`) plus helper HTML files and
+  `customTextures/readme.md`. No Mojang fonts, default entity/block textures,
+  default sounds or mob names (Creeper, Ender, Steve) were found in `assets/`.
+- `src/` has no Mojang texture, sound or font files. Mob and item names
+  (`creeper`, `enderman`, `ender_dragon`, `ender_pearl`, ...) remain only as
+  protocol/game-data identifiers in the generated `src/mcDataTypes.ts` and in
+  protocol comments; they come from `minecraft-data` and are required for
+  network and world compatibility. Player-facing item descriptions in
+  `src/itemsDescriptions.ts`, a comment in `src/react/OverlayModelViewer.tsx`
+  and a test fixture in `src/core/authModal/authModal.test.ts` were changed to
+  neutral wording.
+- Root cleanup: `config.mcraft-only.json` moved to
+  `.github/config.mcraft-only.json` (workflow-only), and `Dockerfile.proxy` was
+  removed. Neither is referenced by `rsbuild.config.ts` or copied into `dist/`.
+  `rsbuild.config.ts` also prunes dev/test folders (`e2e`, `.storybook`,
+  `experiments`, `docs-assets`, `docs`) and legacy server files from `dist/`
+  after every build.
+- Production build output is a static site in `dist/` with relative `./` asset
+  paths. `README.MD` now documents `pnpm build` + `pnpm preview` instead of
+  `pnpm prod-start`; no `server.js`, Node backend, proxy or Docker is needed
+  for single-player.
+- Still open (unchanged): `mc-assets` atlases and `dist/textures/entity` are
+  vanilla-derived, `faithful-pack.zip` is third-party Faithful 32x art under
+  its own license, and `dist/sounds/` comes from the VoxeLibre sound pack.
+  Portal QA may still inspect those as Minecraft-style assets; replace or
+  license-clear them before a commercial release if required.

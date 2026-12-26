@@ -24,7 +24,7 @@ jobs:
       - name: Build project
         run: pnpm build
         env:
-          LOCAL_CONFIG_FILE: config.mcraft-only.json
+          LOCAL_CONFIG_FILE: .github/config.mcraft-only.json
 
       - name: Bundle server.js
         run: |

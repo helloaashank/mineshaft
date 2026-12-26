@@ -27,12 +27,12 @@ jobs:
       - name: Build single-file version - minecraft.html
         run: pnpm build-single-file && mv dist/single/index.html minecraft.html
         env:
-          LOCAL_CONFIG_FILE: config.mcraft-only.json
+          LOCAL_CONFIG_FILE: .github/config.mcraft-only.json
 
       - name: Build slim single-file version - minecraft-slim.html
         run: pnpm build-single-file-slim && mv dist/single-slim/index.html minecraft-slim.html
         env:
-          LOCAL_CONFIG_FILE: config.mcraft-only.json
+          LOCAL_CONFIG_FILE: .github/config.mcraft-only.json
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4

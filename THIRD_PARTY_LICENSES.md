@@ -124,3 +124,29 @@ When you distribute a build with the VoxeLibre assets, include a visible
 credits link or screen that names VoxeLibre, XSSheep / Pixel Perfection, the
 authors above, and the license names with links to the license texts. Keep the
 MIT `LICENSE` of the upstream client with the distribution.
+
+## 6. Portal QA re-check (assets and src)
+
+Re-checked for portal submission:
+
+- `assets/` contains only the project's own or VoxeLibre-derived media: menu
+  backgrounds, panorama, generated GUI sheets (`scripts/make-hud-icons.mjs`),
+  effect icons, destroy-stage frames, the VoxeLibre button click sound
+  (`button_click.mp3`) and small helper HTML files. No Mojang fonts, default
+  entity/block textures, default sounds or mob names (Creeper, Ender, Steve)
+  were found in `assets/`.
+- `src/` contains no Mojang texture, sound or font files. The strings
+  `creeper`, `enderman` and `ender` appear only as network protocol / game-data
+  identifiers in the generated `src/mcDataTypes.ts` (from `minecraft-data`) and
+  in protocol comments; player-facing item descriptions were reworded to
+  remove mob names. `Steve` was removed from a code comment and a test fixture.
+  These protocol identifiers must stay for server and world compatibility.
+- External SDK scripts: `index.html` loads the Playgama Bridge SDK
+  (`https://bridge.playgama.com/v1/stable/playgama-bridge.js`) and CrazyGames
+  SDK v3 (`https://sdk.crazygames.com/crazygames-sdk-v3.js`). They are portal
+  scripts and are no-ops when the portals are not present.
+- Still bundled at runtime from dependencies (see section 4 and
+  `ASSET_AUDIT.md` section 5): vanilla-derived atlases from `mc-assets`,
+  `dist/textures/entity` copied from `mc-assets`, the Faithful 32x pack
+  (`faithful-pack.zip`, section 2b) and VoxeLibre sounds. Review these for
+  commercial distribution.

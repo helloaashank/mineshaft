@@ -36,7 +36,7 @@ jobs:
       - run: vercel build --token=${{ secrets.VERCEL_TOKEN }} --prod
         env:
           CONFIG_JSON_SOURCE: BUNDLED
-          LOCAL_CONFIG_FILE: config.mcraft-only.json
+          LOCAL_CONFIG_FILE: .github/config.mcraft-only.json
 
       # publish to github
       - run: cp vercel.json .vercel/output/static/vercel.json

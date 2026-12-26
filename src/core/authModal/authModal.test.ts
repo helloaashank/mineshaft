@@ -39,7 +39,7 @@ describe('detectLoginPrompt', () => {
   })
 
   test('returns null for unrelated chat', () => {
-    expect(detectLoginPrompt('Steve: anyone got diamonds?')).toBeNull()
+    expect(detectLoginPrompt('Player: anyone got diamonds?')).toBeNull()
   })
 
   test('detects changepassword prompt', () => {

@@ -1,6 +1,6 @@
 import { join } from 'path'
 import fs from 'fs'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { subscribe, useSnapshot } from 'valtio'
 import { usedServerPathsV1 } from 'flying-squid/dist/lib/modules/world'
 import { openURL } from 'minecraft-renderer/src/lib/simpleUtils'
@@ -28,6 +28,7 @@ import { options } from '../optionsStorage'
 import { joinVoiceChat, leaveVoiceChat } from '../voice/voiceChat'
 import { useIsModalActive } from './utilsApp'
 import { platformManager } from '../PlatformManager'
+import { grantItem, watchRewardedAd } from '../portalRewards'
 import { showOptionsModal } from './SelectOption'
 import Button from './Button'
 import Screen from './Screen'
@@ -187,6 +188,28 @@ export default () => {
     platformManager.gameplayStart()
   }
 
+  const [adBusy, setAdBusy] = useState(false)
+  const [pickaxeClaimed, setPickaxeClaimed] = useState(false)
+  const onStarterPickaxeAd = async () => {
+    if (adBusy) return
+    setAdBusy(true)
+    try {
+      const rewarded = await watchRewardedAd()
+      if (!rewarded) {
+        showNotification('Reward not earned', 'Watch the full ad to get the pickaxe.', true)
+        return
+      }
+      if (grantItem('wooden_pickaxe', 1)) {
+        setPickaxeClaimed(true)
+        showNotification('Starter pickaxe', 'A wooden pickaxe was added to your inventory.')
+      } else {
+        showNotification('Reward not available', 'Starter rewards work in single-player worlds.', true)
+      }
+    } finally {
+      setAdBusy(false)
+    }
+  }
+
   const clickWebShareButton = async () => {
     if (!wanOpened) return
     try {
@@ -287,6 +310,16 @@ export default () => {
     )}
     <div className={styles.pause_container}>
       <Button className="button" style={{ width: '204px' }} onClick={onReturnPress}>Back to Game</Button>
+      {singleplayer && typeof bot !== 'undefined' && (
+        <Button
+          className="button"
+          style={{ width: '204px' }}
+          disabled={adBusy || pickaxeClaimed}
+          onClick={onStarterPickaxeAd}
+        >
+          {pickaxeClaimed ? 'Pickaxe Claimed' : adBusy ? 'Loading Ad...' : 'Watch Ad: Free Pickaxe'}
+        </Button>
+      )}
       <Button className="button" style={{ width: '204px' }} onClick={() => openOptionsMenu('main')}>Options...</Button>
       {serverSupportsVoice && (
         <Button

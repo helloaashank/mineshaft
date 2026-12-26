@@ -359,7 +359,12 @@ const appConfig = defineConfig({
                         await prep()
                     })
                     build.onAfterBuild(async () => {
-                        if (fs.readdirSync('./assets/customTextures').length > 0) {
+                        // The production build is a static client only: never ship dev/test folders,
+                        // legacy server files or internal configs in dist.
+                        for (const entry of ['e2e', '.storybook', 'experiments', 'docs-assets', 'docs', '.cursor', 'server.js', 'config.mcraft-only.json', 'Dockerfile', 'Dockerfile.proxy']) {
+                            fs.rmSync(path.join('./dist', entry), { recursive: true, force: true })
+                        }
+                        if (fs.existsSync('./assets/customTextures') && fs.readdirSync('./assets/customTextures').length > 0) {
                             childProcess.execSync('tsx ./scripts/patchAssets.ts', { stdio: 'inherit' })
                         }
 
