@@ -14,7 +14,7 @@ export const defaultOptions = {
   mouseRawInput: true,
   autoExitFullscreen: false,
   localUsername: '',
-  mouseSensX: 5,
+  mouseSensX: 50,
   mouseSensY: -1,
   chatWidth: 320,
   chatHeight: 180,

@@ -1,17 +1,15 @@
-# Minecraft React
+# Minicraft React
 
-Minecraft UI components for React extracted from [mcraft.fun](https://mcraft.fun) project.
+React UI components extracted from the Minicraft project.
 
 ```bash
-pnpm i minecraft-react
+pnpm i minicraft-react
 ```
-
-![demo](./docs-assets/npm-banner.jpeg)
 
 ## Usage
 
 ```jsx
-import { Scoreboard } from 'minecraft-react'
+import { Scoreboard } from 'minicraft-react'
 
 const App = () => {
   return (
@@ -27,10 +25,3 @@ const App = () => {
   )
 }
 ```
-
-See [Storybook](https://mcraft.fun/storybook/) or [Storybook (Mirror link)](https://mcon.vercel.app/storybook/) for more examples and full components list. Also take a look at the full [standalone example](https://github.com/zardoy/minecraft-web-client/tree/experiments/UiStandaloneExample.tsx).
-
-There are two types of components:
-
-- Small UI components or HUD components
-- Full screen components (like sign editor, worlds selector)

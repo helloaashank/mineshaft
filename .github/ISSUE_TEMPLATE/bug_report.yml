@@ -16,7 +16,7 @@ body:
       label: How to make it happen again
       description: The steps that lead to the problem, if you know them.
       placeholder: |
-        1. Open mcraft.fun and join play.mcraft.fun
+        1. Open the game and join a server
         2. Walk around for a minute
         3. ...
   - type: dropdown

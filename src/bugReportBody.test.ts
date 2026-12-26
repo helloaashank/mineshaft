@@ -6,10 +6,10 @@ import { MAX_URL_LENGTH, buildBugReportUrl, type BugReportInfo } from './bugRepo
 
 const info = (overrides: Partial<BugReportInfo> = {}): BugReportInfo => ({
   build: '0.5.2',
-  website: 'https://s.mcraft.fun/',
+  website: 'https://example.com/',
   deviceLine: 'Chrome OS, Chrome 131',
   userAgent: 'Mozilla/5.0',
-  facts: [['Connection', 'wss://play.mcraft.fun']],
+  facts: [['Connection', 'wss://example.com']],
   recentErrors: [],
   ...overrides
 })
