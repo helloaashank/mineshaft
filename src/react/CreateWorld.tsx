@@ -15,6 +15,8 @@ import { withInjectableUi } from './extendableSystem'
 // const worldTypes = ['default', 'flat', 'largeBiomes', 'amplified', 'customized', 'buffet', 'debug_all_block_states']
 const worldTypes = ['default', 'flat', 'empty', 'nether', 'all_the_blocks']
 
+export const gameModes = ['survival', 'creative', 'adventure', 'spectator']
+
 const JAVA_LONG_MIN = -0x80_00_00_00_00_00_00_00n
 const JAVA_LONG_MAX = 0x7f_ff_ff_ff_ff_ff_ff_ffn
 
@@ -122,7 +124,8 @@ export const creatingWorldState = proxy({
   type: worldTypes[0],
   version: '',
   seed: '',
-  plugins: [] as string[]
+  plugins: [] as string[],
+  gameMode: 'survival'
 })
 
 const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, defaultVersion, existingWorldNames }: {
@@ -137,10 +140,11 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
   const [quota, setQuota] = useState('')
   const [moreOptions, setMoreOptions] = useState(false)
 
-  const { title, type, version, plugins, seed } = useSnapshot(creatingWorldState)
+  const { title, type, version, plugins, seed, gameMode } = useSnapshot(creatingWorldState)
   useEffect(() => {
     creatingWorldState.version = defaultVersion
     creatingWorldState.title = defaultWorldName([])
+    creatingWorldState.gameMode = 'survival'
     void existingWorldNames?.().then(names => {
       // only while the player has not typed a name yet
       if (creatingWorldState.title === defaultWorldName([])) creatingWorldState.title = defaultWorldName(names)
@@ -183,9 +187,12 @@ const CreateWorldBase = ({ cancelClick, createClick, customizeClick, versions, d
           />
         </div>
         <div style={{ display: 'flex' }}>
-          {/* survival worlds start with a stack of ender pearls (server side), see space-squid `startingPearls` */}
-          <Button disabled>
-            Game Mode: survival
+          <Button onClick={() => {
+            const index = gameModes.indexOf(creatingWorldState.gameMode)
+            creatingWorldState.gameMode = gameModes[index === gameModes.length - 1 ? 0 : index + 1]
+          }}
+          >
+            Game Mode: {gameMode}
           </Button>
           <Button disabled>
             Save Type: Java

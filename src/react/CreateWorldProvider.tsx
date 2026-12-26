@@ -5,7 +5,7 @@ import defaultLocalServerOptions from '../defaultLocalServerOptions'
 import { mkdirRecursive, uniqueFileNameFromWorldName } from '../browserfs'
 import supportedVersions, { FORBIDDEN_VERSION_THRESHOLD_SINGLEPLAYER, versionToNumber } from '../supportedVersions.mjs'
 import { getServerPlugin } from '../clientMods'
-import CreateWorld, { WorldCustomize, creatingWorldState } from './CreateWorld'
+import CreateWorld, { WorldCustomize, creatingWorldState, gameModes } from './CreateWorld'
 import { getWorldsPath, setHasLocalWorlds } from './SingleplayerProvider'
 import { useIsModalActive } from './utilsApp'
 
@@ -32,7 +32,7 @@ export default () => {
       }}
       createClick={async () => {
         // create new world
-        const { title, type, version, plugins, seed } = creatingWorldState
+        const { title, type, version, plugins, seed, gameMode } = creatingWorldState
         // todo display path in ui + disable if exist
         const savePath = await uniqueFileNameFromWorldName(title, getWorldsPath())
         await mkdirRecursive(savePath)
@@ -48,7 +48,7 @@ export default () => {
               options: seed === '' ? {} : { seed }
             },
             'worldFolder': savePath,
-            gameMode: 0, // survival
+            gameMode: gameModes.indexOf(gameMode), // survival default
           },
         }))
       }}
