@@ -63,7 +63,7 @@ export const contro = new ControMax({
     general: {
       inventory: ['KeyE', 'X'],
       drop: ['KeyQ', 'B'],
-      dropStack: [null],
+      dropStack: ['Control+KeyQ'],
       // game interactions
       nextHotbarSlot: [null, 'Right Bumper'],
       prevHotbarSlot: [null, 'Left Bumper'],
