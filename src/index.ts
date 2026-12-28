@@ -113,6 +113,7 @@ import { isWorldgenPerf, startWorldgenPerf } from './worldgen/perf'
 import { appLoadBackend } from './appViewerLoad'
 import { getCameraMovementMode, shouldSnapCameraOnMount } from './cameraMovementMode'
 import { FORBIDDEN_VERSION_THRESHOLD } from './supportedVersions.mjs'
+import { startLoadingKeepAlive, stopLoadingKeepAlive } from './loadingKeepAlive'
 import { Vec3 } from 'vec3'
 
 window.debug = debug
@@ -207,6 +208,8 @@ export async function connect (connectOptions: ConnectOptions) {
   }
 
   maybeCleanupAfterDisconnect()
+  // a hidden tab slows its timers to 1/s and stops animation frames: keep the whole load going in the background
+  startLoadingKeepAlive()
 
   appStatusState.showReconnect = false
   loadingTimerState.loading = true
@@ -262,6 +265,7 @@ export async function connect (connectOptions: ConnectOptions) {
   let bot!: typeof __type_bot
   const handleSessionEnd = (wasKicked = false) => {
     if (ended) return
+    stopLoadingKeepAlive()
     loadingTimerState.loading = false
     const { alwaysReconnect } = appQueryParams
     if ((!wasKicked && miscUiState.appConfig?.allowAutoConnect && appQueryParams.autoConnect && lastConnectOptions.hadWorldLoaded) || (alwaysReconnect)) {

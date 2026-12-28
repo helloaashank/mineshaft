@@ -440,7 +440,7 @@ const appConfig = defineConfig({
                                             },
                                         },
                                         {
-                                            urlPattern: /\/(?:mesherWasm\.js|wasm_mesher_bg\.wasm|threeWorker\.js|lightOwnerWorker\.js|worldgen-worker\.[^/]+\.js|gendata-ext\.zip|loading-bg\.jpg)$/,
+                                            urlPattern: /\/(?:mesherWasm\.js|wasm_mesher_bg\.wasm|threeWorker\.js|lightOwnerWorker\.js|worldgen-worker\.[^/]+\.js|loading-timer-worker\.[^/]+\.js|gendata-ext\.zip|loading-bg\.jpg)$/,
                                             handler: 'StaleWhileRevalidate',
                                             options: {
                                                 cacheName: 'runtime-assets',
