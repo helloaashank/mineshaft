@@ -24,6 +24,9 @@ overrides:
   valtio: 1.13.2
 
 patchedDependencies:
+  '@zardoy/flying-squid@0.0.148':
+    hash: 940a5de4bb7e8225aa350ef4d0eb4a5235ea19a869445647861f1d6087122cf0
+    path: patches/@zardoy__flying-squid@0.0.148.patch
   minecraft-protocol:
     hash: 09462c5aa19586a0c2b55f33724cda3e415281669f5b11f7d3c8470e9eea7b99
     path: patches/minecraft-protocol@1.68.0.patch
@@ -127,7 +130,7 @@ importers:
         version: 10.1.6
       flying-squid:
         specifier: npm:@zardoy/flying-squid@^0.0.148
-        version: '@zardoy/flying-squid@0.0.148(encoding@0.1.13)'
+        version: '@zardoy/flying-squid@0.0.148(patch_hash=940a5de4bb7e8225aa350ef4d0eb4a5235ea19a869445647861f1d6087122cf0)(encoding@0.1.13)'
       framer-motion:
         specifier: ^12.9.2
         version: 12.9.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -11447,7 +11450,7 @@ snapshots:
       '@types/emscripten': 1.40.0
       tslib: 1.14.1
 
-  '@zardoy/flying-squid@0.0.148(encoding@0.1.13)':
+  '@zardoy/flying-squid@0.0.148(patch_hash=940a5de4bb7e8225aa350ef4d0eb4a5235ea19a869445647861f1d6087122cf0)(encoding@0.1.13)':
     dependencies:
       '@tootallnate/once': 2.0.0
       chalk: 5.4.1
@@ -15350,8 +15353,6 @@ snapshots:
       mojangson: 2.0.4
       prismarine-nbt: 2.8.0
       prismarine-registry: 1.12.0
-    transitivePeerDependencies:
-      - supports-color
 
   prismarine-chat@1.13.0:
     dependencies:
@@ -15388,6 +15389,8 @@ snapshots:
     dependencies:
       prismarine-nbt: 2.8.0
       prismarine-registry: 1.12.0
+    transitivePeerDependencies:
+      - supports-color
 
   prismarine-nbt@2.7.0:
     dependencies:

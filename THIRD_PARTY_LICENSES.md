@@ -69,12 +69,13 @@ Full per-file source paths, licenses and author strings are written to
 ## 2b. Faithful 32x (bundled resource pack textures)
 
 The default bundled resource pack textures come from
-[Faithful 32x](https://faithfulpack.net/) (release 26.4), used under the
+[Faithful 32x](https://faithfulpack.net/) (release 1.21.4, June 2026), used under the
 [Faithful License, version 4](https://faithfulpack.net/license).
 
 - License: <https://faithfulpack.net/license>
 - Website: <https://faithfulpack.net>
-- Source: <https://modrinth.com/resourcepack/faithful-32x>
+- Source: <https://modrinth.com/resourcepack/faithful-32x/version/1.21.4-june-2026>
+  (file `Faithful 32x - 1.21.4.zip`)
   and <https://github.com/Faithful-Resource-Pack/Faithful-Java-32x>
 - Authors: HARYA_ and the Faithful contributors.
 

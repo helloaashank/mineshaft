@@ -79,7 +79,7 @@ distribution model.
 ## Faithful 32x (bundled resource pack textures)
 
 The bundled resource pack textures come from
-[Faithful 32x](https://faithfulpack.net/) (release 26.4),
+[Faithful 32x](https://faithfulpack.net/) (release 1.21.4, June 2026),
 licensed under the [Faithful License, version 4](https://faithfulpack.net/license).
 
 Faithful 32x is a retexture of Minecraft at 32x resolution. It is used here
@@ -96,7 +96,7 @@ Requirements of the Faithful License met by this project:
 - The pack is not used to train an AI model or neural network.
 
 Faithful 32x authors: HARYA_ and the Faithful contributors.
-Source: <https://modrinth.com/resourcepack/faithful-32x>
+Source: <https://modrinth.com/resourcepack/faithful-32x/version/1.21.4-june-2026>
 License: <https://faithfulpack.net/license>
 
 ## Original placeholder assets

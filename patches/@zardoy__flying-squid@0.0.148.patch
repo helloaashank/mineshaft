@@ -1,0 +1,16 @@
+diff --git a/dist/lib/worldGenerations/noise.js b/dist/lib/worldGenerations/noise.js
+index 6c7d1355553ef500d6d5b157e7b1835a1ca4fabf..fc3a10a69eb5a82622379670c550bc5524c0c08c 100644
+--- a/dist/lib/worldGenerations/noise.js
++++ b/dist/lib/worldGenerations/noise.js
+@@ -100,7 +100,10 @@ function generation(options = {}) {
+         short_grass: 'grass', tall_dry_grass: 'dead_bush', short_dry_grass: 'dead_bush', dead_bush: 'dead_bush',
+         cherry_leaves: 'flowering_azalea_leaves', pale_oak_leaves: 'dark_oak_leaves', mangrove_leaves: 'jungle_leaves',
+         cherry_log: 'acacia_log', pale_oak_log: 'dark_oak_log', mangrove_log: 'jungle_log', mangrove_roots: 'oak_log', pale_moss_block: 'moss_block', pale_moss_carpet: 'moss_carpet',
+-        resin_block: 'orange_terracotta', creaking_heart: 'dark_oak_log', pale_hanging_moss: 'air'
++        resin_block: 'orange_terracotta', creaking_heart: 'dark_oak_log', pale_hanging_moss: 'air',
++        // 26.2 / 26.3 additions mapped to the closest 1.21.x block instead of stone (iron_chain is the 26.x name of chain)
++        iron_chain: 'chain', copper_chain: 'chain', copper_lantern: 'lantern', copper_torch: 'torch', copper_bars: 'iron_bars', copper_chest: 'chest', copper_golem_statue: 'cut_copper',
++        sulfur: 'gold_ore', chiseled_sulfur: 'gold_block', sulfur_bricks: 'gold_block', cinnabar: 'redstone_ore', chiseled_cinnabar: 'redstone_block', cinnabar_bricks: 'redstone_block', cinnabar_wall: 'red_sandstone_wall', cinnabar_brick_wall: 'red_sandstone_wall'
+     };
+     const PLANTISH = /(^|_)(grass|bush|flowers?|litter|mushroom|fern|vines?|petals|sprouts?|roots|sapling|tulip|dandelion|poppy|orchid|allium|azure_bluet|cornflower|lily|peony|lilac|rose|dripleaf|hanging_moss|wildflowers|firefly|sweet_berry|torchflower|pitcher|eyeblossom|cactus_flower|dry_grass)(_|$)/;
+     const woodSuffix = /_(log|wood|planks|slab|stairs|fence|fence_gate|door|trapdoor|button|pressure_plate|sign|leaves)$/;
