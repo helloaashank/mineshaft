@@ -33,6 +33,8 @@ export const defaultOptions = {
   touchButtonsPosition: 12,
   touchControlsPositions: getDefaultTouchControlsPositions(),
   touchControlsSize: getTouchControlsSize(),
+  /** camera turn speed for touch drag, 0-100 (Minecraft Bedrock default is 60%) */
+  touchSensitivity: 60,
   touchMovementType: 'modern' as 'modern' | 'classic',
   touchInteractionType: 'classic' as 'classic' | 'buttons',
   /** @unstable */
@@ -141,18 +143,22 @@ function getDefaultTouchControlsPositions () {
       70,
       76
     ],
-    // jump above sneak at the right edge, high like Bedrock: clear of the hand, the hotbar and the bottom corner
+    // like Bedrock: jump at the right edge, sneak below it, sprint to the left of them
+    jump: [
+      87,
+      30
+    ],
+    sprint: [
+      78,
+      45
+    ],
     sneak: [
       87,
-      56
+      54
     ],
     break: [
       70,
       57
-    ],
-    jump: [
-      87,
-      36
     ],
   } as Record<string, [number, number]>
 }
@@ -163,6 +169,7 @@ function getTouchControlsSize () {
     action: 36,
     break: 36,
     jump: 36,
+    sprint: 36,
     sneak: 36,
   }
 }

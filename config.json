@@ -13,22 +13,6 @@
   "splashTextFallback": "Welcome!",
   "mobileButtons": [
     {
-      "action": "general.selectItem",
-      "actionHold": "",
-      "label": "S"
-    },
-    {
-      "action": "general.debugOverlay",
-      "actionHold": "general.debugOverlayHelpMenu",
-      "label": "F3"
-    },
-    {
-      "action": "general.playersList",
-      "actionHold": "",
-      "icon": "pixelarticons:users",
-      "label": "TAB"
-    },
-    {
       "action": "general.chat",
       "actionHold": "",
       "label": ""

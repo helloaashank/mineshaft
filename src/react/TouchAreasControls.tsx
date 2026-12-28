@@ -8,7 +8,7 @@ import Button from './Button'
 import Slider from './Slider'
 import { getGameViewportSize } from './utils'
 
-export type ButtonName = 'action' | 'sneak' | 'break' | 'jump'
+export type ButtonName = 'action' | 'sneak' | 'break' | 'jump' | 'sprint'
 
 type ButtonsPositions = Record<ButtonName, [number, number]>
 
@@ -64,7 +64,6 @@ export default ({ setupActive, closeButtonsSetup, foregroundGameActive }: Props)
   const joystickOuter = useRef<HTMLDivElement>(null)
   const joystickInner = useRef<HTMLDivElement>(null)
 
-  const { pointer } = useSnapshot(joystickPointer)
   const newButtonPositions = { ...buttonsPositions }
 
   const buttonProps = (name: ButtonName) => {
@@ -73,6 +72,7 @@ export default ({ setupActive, closeButtonsSetup, foregroundGameActive }: Props)
       sneak: bot?.getControlState('sneak'),
       break: false,
       jump: bot?.getControlState('jump'),
+      sprint: bot?.getControlState('sprint'),
     }[name]
     const RIGHT_MOUSE_BUTTON = 2
     const LEFT_MOUSE_BUTTON = 0
@@ -99,6 +99,12 @@ export default ({ setupActive, closeButtonsSetup, foregroundGameActive }: Props)
           command: 'movement.jump',
         })
         active = bot?.controlState.jump
+      },
+      sprint () {
+        void contro.emit('trigger', {
+          command: 'movement.sprint',
+        })
+        active = bot?.getControlState('sprint')
       }
     }
     const holdUp = {
@@ -122,6 +128,10 @@ export default ({ setupActive, closeButtonsSetup, foregroundGameActive }: Props)
           command: 'movement.jump',
         })
         active = bot?.controlState.jump
+      },
+      sprint () {
+        // sprint stays on while moving, it stops when forward is released
+        active = bot?.getControlState('sprint')
       }
     }
 
@@ -222,7 +232,8 @@ export default ({ setupActive, closeButtonsSetup, foregroundGameActive }: Props)
         className='movement_joystick_outer'
         ref={joystickOuter}
         style={{
-          display: pointer || setupActive ? 'flex' : 'none',
+          // always visible at the bottom left, like Minecraft mobile (Bedrock)
+          display: 'flex',
           borderRadius: '50%',
           width: touchControlsSize.joystick,
           height: touchControlsSize.joystick,
@@ -239,13 +250,10 @@ export default ({ setupActive, closeButtonsSetup, foregroundGameActive }: Props)
             ...(selectedButton === 'joystick' ? {
               border: '2px solid white',
             } : {}),
-          } : pointer ? (() => {
-            const { width, height } = getGameViewportSize()
-            return {
-              left: `${pointer.x / width * 100}%`,
-              top: `${pointer.y / height * 100}%`
-            }
-          })() : {}),
+          } : {
+            left: '15%',
+            top: '68%',
+          }),
         }}
         onClick={() => {
           if (setupActive) {
@@ -270,6 +278,9 @@ export default ({ setupActive, closeButtonsSetup, foregroundGameActive }: Props)
       <>
         <div {...buttonProps('sneak')}>
           <PixelartIcon iconName='arrow-down' />
+        </div>
+        <div {...buttonProps('sprint')}>
+          <SprintIcon />
         </div>
         <div {...buttonProps('jump')}>
           <PixelartIcon iconName='arrow-up' />
@@ -306,6 +317,13 @@ export default ({ setupActive, closeButtonsSetup, foregroundGameActive }: Props)
       </Button>
     </div>}
   </div>
+}
+
+const SprintIcon = () => {
+  return <span style={{ display: 'flex', alignItems: 'center', color: 'white' }}>
+    <PixelartIcon iconName='chevron-right' styles={{ width: 18, height: 18, marginRight: -10 }} />
+    <PixelartIcon iconName='chevron-right' styles={{ width: 18, height: 18 }} />
+  </span>
 }
 
 const MineIcon = () => {

@@ -54,9 +54,12 @@ const migrateOptions = (options: Partial<AppOptions & Record<string, any>>) => {
     options.inventoryJeiEnabled = options.jeiEnabled
     delete options.jeiEnabled
   }
-  // a layout saved before the jump button existed
+  // a layout saved before the jump / sprint button existed
   if (options.touchControlsPositions && options.touchControlsPositions.jump === undefined) {
     options.touchControlsPositions.jump = defaultOptions.touchControlsPositions.jump
+  }
+  if (options.touchControlsPositions && options.touchControlsPositions.sprint === undefined) {
+    options.touchControlsPositions.sprint = defaultOptions.touchControlsPositions.sprint
   }
   if (options.touchControlsType === 'joystick-buttons') {
     options.touchInteractionType = 'buttons'

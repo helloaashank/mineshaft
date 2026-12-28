@@ -42,7 +42,11 @@ export function onCameraMove (e: MouseEvent | CameraMoveEvent) {
   e.stopPropagation?.()
   if (getPlayerStateUtils(appViewer.playerState.reactive).isSpectatingEntity()) return
   if (!isMouseLook) {
-    applyCameraMove(e.movementX, e.movementY)
+    if (e.type === 'touchmove') {
+      applyTouchCameraMove(e.movementX, e.movementY)
+    } else {
+      applyCameraMove(e.movementX, e.movementY)
+    }
     return
   }
   if (performance.now() < ignoreMouseUntil) return
@@ -102,6 +106,23 @@ function flushMouseMove () {
   if (x === 0 && y === 0) return
   if (!isGameActive(true)) return
   applyCameraMove(x, y)
+}
+
+/** Bedrock touch look speed: sensitivity 0-1, default 0.6, from the Bedrock touch camera formula (degrees per pixel) */
+function getTouchCameraFactor () {
+  const sensitivity = Math.max(0, Math.min(1, options.touchSensitivity / 100))
+  const value = 0.81 * Math.pow(1.1 * sensitivity, 0.6125)
+  return (32 / 93275) * Math.pow(1.6 + 6.4 * value, 3.6) * Math.PI / 180
+}
+
+function applyTouchCameraMove (movementX: number, movementY: number) {
+  const factor = getTouchCameraFactor()
+  moveCameraRawHandler({
+    x: movementX * factor,
+    y: movementY * factor
+  })
+  bot.mouse.update()
+  updateMotion()
 }
 
 function applyCameraMove (movementX: number, movementY: number) {
