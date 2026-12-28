@@ -7,6 +7,9 @@ import {
 const isIosDevice = typeof navigator !== 'undefined' &&
   (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
 
+/** phone or tablet: the main pointer is a finger (touchscreen laptops with a mouse/trackpad stay desktop) */
+const isTouchPrimaryDevice = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
+
 export const defaultOptions = {
   renderDistance: 2,
   closeConfirmation: true,
@@ -86,8 +89,8 @@ export const defaultOptions = {
   alwaysShowMobileControls: false,
   /** Never enable touch controls, even if the device reports a touchscreen (e.g. laptops with mouse & keyboard). */
   forceDisableTouchControls: false,
-  /** Portrait viewport: apply `body.rotated` landscape layout without tapping the rotate button. */
-  autoDisplayRotation: false,
+  /** Portrait viewport: apply `body.rotated` landscape layout without tapping the rotate button. On by default on phones and tablets. */
+  autoDisplayRotation: isTouchPrimaryDevice,
   excludeCommunicationDebugEvents: [] as string[],
   preventDevReloadWhilePlaying: false,
   /** anonymous frame rate / stutter / device numbers for servers that ask for them, see core/perfStats */

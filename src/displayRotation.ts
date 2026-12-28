@@ -8,6 +8,19 @@ export const isPortraitViewport = () => window.innerWidth < window.innerHeight
 
 export const isMobilePortraitViewport = () => miscUiState.currentTouch === true && isPortraitViewport()
 
+const isTouchDevice = () => matchMedia('(pointer: coarse)').matches
+
+/** Ask the browser to lock the real screen to landscape (works in fullscreen on Android; iOS ignores it). */
+const lockLandscapeInFullscreen = () => {
+  const orientation = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void>, unlock?: () => void }
+  if (!orientation?.lock) return
+  if (document.fullscreenElement && isTouchDevice()) {
+    orientation.lock('landscape').catch(() => { })
+  } else {
+    orientation.unlock?.()
+  }
+}
+
 const loadDisplayRotationPreference = () => {
   try {
     miscUiState.displayRotationEnabled = sessionStorage.getItem(STORAGE_KEY) === '1'
@@ -45,4 +58,5 @@ export const syncBodyDisplayRotation = () => {
 loadDisplayRotationPreference()
 syncBodyDisplayRotation()
 window.addEventListener('resize', syncBodyDisplayRotation)
+document.addEventListener('fullscreenchange', lockLandscapeInFullscreen)
 subscribeKey(options, 'autoDisplayRotation', syncBodyDisplayRotation)

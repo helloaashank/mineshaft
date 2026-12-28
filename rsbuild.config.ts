@@ -410,6 +410,45 @@ const appConfig = defineConfig({
                                     additionalManifestEntries: getSwAdditionalEntries(),
                                     globPatterns: [],
                                     swDest: './dist/service-worker.js',
+                                    // big files that are not precached (iOS has a small precache limit): cache them on first use, serve cache-first after that
+                                    runtimeCaching: [
+                                        {
+                                            urlPattern: /\/faithful-pack\.zip$/,
+                                            handler: 'CacheFirst',
+                                            options: {
+                                                cacheName: 'faithful-pack',
+                                                expiration: { maxEntries: 1, maxAgeSeconds: 60 * 60 * 24 * 30 },
+                                                cacheableResponse: { statuses: [0, 200] },
+                                            },
+                                        },
+                                        {
+                                            urlPattern: /\/sounds\/.+\.(?:mp3|ogg|wav)$/,
+                                            handler: 'CacheFirst',
+                                            options: {
+                                                cacheName: 'sounds',
+                                                expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 90 },
+                                                cacheableResponse: { statuses: [0, 200] },
+                                            },
+                                        },
+                                        {
+                                            urlPattern: /\/(?:gui|background|textures\/entity)\/.+\.(?:png|jpe?g|webp)$/,
+                                            handler: 'CacheFirst',
+                                            options: {
+                                                cacheName: 'game-images',
+                                                expiration: { maxEntries: 200, maxAgeSeconds: 60 * 60 * 24 * 30 },
+                                                cacheableResponse: { statuses: [0, 200] },
+                                            },
+                                        },
+                                        {
+                                            urlPattern: /\/(?:mesherWasm\.js|wasm_mesher_bg\.wasm|threeWorker\.js|lightOwnerWorker\.js|worldgen-worker\.[^/]+\.js|gendata-ext\.zip|loading-bg\.jpg)$/,
+                                            handler: 'StaleWhileRevalidate',
+                                            options: {
+                                                cacheName: 'runtime-assets',
+                                                expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+                                                cacheableResponse: { statuses: [0, 200] },
+                                            },
+                                        },
+                                    ],
                                 })
                             }
                         }
