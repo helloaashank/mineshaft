@@ -190,6 +190,7 @@ export const rspackViewerConfig = (config: any, { appendPlugins, addRules, rspac
     const defaultChunkFilename = config.output.chunkFilename
     config.output.chunkFilename = ((pathData: any, assetInfo: any) => {
         if (pathData?.chunk?.name === 'worldgen-worker') return 'worldgen-worker.[contenthash:8].js'
+        if (pathData?.chunk?.name === 'loading-timer-worker') return 'loading-timer-worker.[contenthash:8].js'
         return typeof defaultChunkFilename === 'function' ? defaultChunkFilename(pathData, assetInfo) : (defaultChunkFilename ?? '[name].js')
     }) as any
     config.ignoreWarnings = [

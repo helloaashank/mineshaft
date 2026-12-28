@@ -50,6 +50,10 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
+      "source": "/loading-timer-worker.:hash.js",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
       "source": "/(mesher.js|mesherWasm.js|wasm_mesher_bg.wasm|sounds.js|threeWorker.js|lightOwnerWorker.js|loading-bg.jpg|favicon.png|manifest.json|gendata-ext.zip)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
