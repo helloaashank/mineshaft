@@ -89,7 +89,7 @@
     "mcraft-fun-mineflayer": "^0.1.23",
     "minecraft-data": "0.0.0",
     "minecraft-inventory": "^0.1.48",
-    "minecraft-protocol": "github:PrismarineJS/node-minecraft-protocol#master",
+    "minecraft-protocol": "github:VolmitSoftware/node-minecraft-protocol#fe86af72c5331c37adf5501d2bff57f938f5ba6e",
     "minecraft-renderer": "^0.1.157",
     "mineflayer-item-map-downloader": "github:zardoy/mineflayer-item-map-downloader",
     "mojangson": "^2.0.4",
@@ -205,10 +205,10 @@
       "diamond-square": "github:zardoy/diamond-square",
       "prismarine-block": "github:zardoy/prismarine-block#next-era",
       "prismarine-world": "github:zardoy/prismarine-world#next-era",
-      "minecraft-data": "3.117.0",
+      "minecraft-data": "https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3",
       "prismarine-provider-anvil": "github:zardoy/prismarine-provider-anvil#everything",
       "prismarine-physics": "github:zardoy/prismarine-physics",
-      "minecraft-protocol": "github:PrismarineJS/node-minecraft-protocol#master",
+      "minecraft-protocol": "github:VolmitSoftware/node-minecraft-protocol#fe86af72c5331c37adf5501d2bff57f938f5ba6e",
       "react": "^18.2.0",
       "prismarine-chunk": "github:zardoy/prismarine-chunk#master",
       "prismarine-item": "latest",
@@ -223,8 +223,7 @@
       "pixelarticons@1.8.1": "patches/pixelarticons@1.8.1.patch",
       "mineflayer-item-map-downloader@1.2.0": "patches/mineflayer-item-map-downloader@1.2.0.patch",
       "minecraft-protocol": "patches/minecraft-protocol@1.68.0.patch",
-      "@zardoy/flying-squid@0.0.148": "patches/@zardoy__flying-squid@0.0.148.patch",
-      "minecraft-data@3.117.0": "patches/minecraft-data@3.117.0.patch"
+      "@zardoy/flying-squid@0.0.148": "patches/@zardoy__flying-squid@0.0.148.patch"
     },
     "ignoredBuiltDependencies": [
       "canvas",

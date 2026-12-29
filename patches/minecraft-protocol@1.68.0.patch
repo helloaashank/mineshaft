@@ -1,5 +1,5 @@
 diff --git a/src/client.js b/src/client.js
-index e369e77..5395c9a 100644
+index 1dd3c25..1065900 100644
 --- a/src/client.js
 +++ b/src/client.js
 @@ -75,7 +75,35 @@ class Client extends EventEmitter {
@@ -77,7 +77,7 @@ index e369e77..5395c9a 100644
      } else {
        if (this.socket) this.socket.end()
      }
-@@ -243,6 +284,7 @@ class Client extends EventEmitter {
+@@ -247,6 +288,7 @@ class Client extends EventEmitter {
        debug('writing packet ' + this.state + '.' + name)
        debug(params)
      }
@@ -144,10 +144,10 @@ index e23f25f..a1e1f7b 100644
          previousMessages: client._lastSeenMessages.map((e) => ({
            messageSender: e.sender,
 diff --git a/src/client/encrypt.js b/src/client/encrypt.js
-index 63cc2bd..36df57d 100644
+index 61cdbdb..b61a1fb 100644
 --- a/src/client/encrypt.js
 +++ b/src/client/encrypt.js
-@@ -25,7 +25,11 @@ module.exports = function (client, options) {
+@@ -53,7 +53,11 @@ module.exports = function (client, options) {
          if (packet.serverId !== '-') {
            debug('This server appears to be an online server and you are providing no password, the authentication will probably fail')
          }
