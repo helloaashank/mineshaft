@@ -300,10 +300,13 @@ export const getResourcepackTiles = async (type: 'blocks' | 'items' | 'armor', e
       continue
     }
 
-    const firstImageFile = allInterestedImages[0]!
-    try {
-      firstTextureSize ??= await getSizeFromImage(`${firstImageFile}.png`)
-    } catch (err) { }
+    // first square texture (skip animated strips, they are not square)
+    for (const imageFile of allInterestedImages) {
+      if (firstTextureSize) break
+      try {
+        firstTextureSize = await getSizeFromImage(`${imageFile}.png`)
+      } catch (err) { }
+    }
     // eslint-disable-next-line @typescript-eslint/no-loop-func
     const newTextures = Object.fromEntries(await Promise.all(allInterestedImages.map(async (image) => {
       try {
@@ -312,6 +315,12 @@ export const getResourcepackTiles = async (type: 'blocks' | 'items' | 'armor', e
         const img = await getLoadedImage(`data:image/png;base64,${contents}`)
         const imageRelative = image.replace(`${texturesBasePath}/`, '').replace(`${texturesCommonBasePath}/`, '')
         const textureName = isMinecraftNamespace ? imageRelative : `${namespace}:${imageRelative}`
+        // Animated textures (fire, portal, water, lava...) are tall frame strips in high-res packs (e.g. 32x1024).
+        // The atlas draws the whole image into one square cell, so the strip would squash onto the block face.
+        // Keep the bundled 16x animated texture instead.
+        if (img.height > img.width) {
+          return [textureName, undefined]
+        }
 
         return [textureName, img]
       } catch (err) {
