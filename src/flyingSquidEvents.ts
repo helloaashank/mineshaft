@@ -1,6 +1,6 @@
 import { saveServer } from './flyingSquidUtils'
 import { watchUnloadForCleanup } from './gameUnload'
-import { showModal } from './globalState'
+import { miscUiState, showModal } from './globalState'
 import { options } from './optionsStorage'
 import { chatInputValueGlobal } from './react/Chat'
 import { showNotification } from './react/NotificationProvider'
@@ -16,7 +16,8 @@ export default () => {
 
   if (options.singleplayerAutoSave) {
     const autoSaveInterval = setInterval(() => {
-      if (options.singleplayerAutoSave) {
+      // a world that is still loading has no player data yet: writing it early races with the login steps
+      if (options.singleplayerAutoSave && miscUiState.gameLoaded) {
         void saveServer(true)
       }
     }, 2000)

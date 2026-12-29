@@ -73,6 +73,26 @@ const getFsPromisesForPath = (filePath: unknown) => typeof filePath === 'string'
  * BrowserFS mkdir ignores { recursive: true } and crashes (not rejects) with "Cannot read properties of undefined (reading 'toStats')"
  * when the parent directory is missing. So create every missing parent here and remember the dirs that exist.
  */
+const isDirExistsError = (err: any) => err?.code === 'EEXIST' || err?.code === 17 || err?.errno === 17 || /EEXIST|File exists/i.test(String(err?.message ?? ''))
+const pendingDirMkdirs = new Map<string, Promise<void>>()
+/** BrowserFS throws FileError for an existing folder. Two saves at the same time (blur + tab hide) raced on mkdir; share the in-flight call. */
+const createDirOnce = (store: typeof browserFsPromises, path: string) => {
+  const pending = pendingDirMkdirs.get(path)
+  if (pending) return pending
+  const promise = store.mkdir(path).then(() => {
+    knownDirs.add(path)
+  }, err => {
+    if (isDirExistsError(err)) {
+      knownDirs.add(path)
+    } else {
+      throw err
+    }
+  }).finally(() => {
+    pendingDirMkdirs.delete(path)
+  })
+  pendingDirMkdirs.set(path, promise)
+  return promise
+}
 const ensureDirExists = async (dir: string) => {
   let normalized = dir.replace(/\/+$/, '')
   if (!normalized.startsWith('/')) normalized = '/' + normalized
@@ -86,10 +106,10 @@ const ensureDirExists = async (dir: string) => {
     if (knownDirs.has(current)) continue
     try {
       // eslint-disable-next-line no-await-in-loop
-      await store.mkdir(current)
-      knownDirs.add(current)
+      await createDirOnce(store, current)
     } catch (err) {
-      if (err?.code === 'EEXIST') knownDirs.add(current)
+      if (isDirExistsError(err)) knownDirs.add(current)
+      else throw err
     }
   }
 }

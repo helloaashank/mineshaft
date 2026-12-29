@@ -1,5 +1,5 @@
 import { saveServer } from './flyingSquidUtils'
-import { isGameActive, activeModalStack } from './globalState'
+import { isGameActive, activeModalStack, miscUiState } from './globalState'
 import { options } from './optionsStorage'
 import { isInRealGameSession } from './utils'
 import { unlockAudio } from './basicSounds'
@@ -14,18 +14,24 @@ const unlockAudioOnce = () => {
 document.addEventListener('pointerdown', unlockAudioOnce, { once: true })
 document.addEventListener('keydown', unlockAudioOnce, { once: true })
 
+/** saving while a world is still loading writes half-created level / player files; wait for the first game load */
+const saveOnLeave = () => {
+  if (!miscUiState.gameLoaded || !localServer) return
+  void saveServer()
+}
+
 window.addEventListener('unload', (e) => {
   if (!window.justReloaded) {
     sessionStorage.justReloaded = false
   }
-  void saveServer()
+  saveOnLeave()
 })
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'hidden') void saveServer()
+  if (document.visibilityState === 'hidden') saveOnLeave()
 })
 document.addEventListener('blur', () => {
-  void saveServer()
+  saveOnLeave()
 })
 
 window.addEventListener('beforeunload', (event) => {

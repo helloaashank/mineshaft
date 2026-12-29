@@ -1,4 +1,6 @@
 /* eslint-disable import/order */
+// install the hidden-tab timer keep-alive first, so even early animation loops and intervals can move to its worker
+import './loadingKeepAlive'
 import './dev/memoryBallast'
 import './importsWorkaround'
 import './styles.css'

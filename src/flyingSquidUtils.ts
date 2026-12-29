@@ -24,14 +24,25 @@ export async function savePlayers (autoSave: boolean) {
   await localServer.savePlayersSingleplayer()
 }
 
+let saveChain: Promise<void> = Promise.resolve()
 // todo flying squid should expose save function instead
+/** saves are queued one after another: tab hide, blur and autosave must not write the same files at the same time */
 export const saveServer = async (autoSave = true) => {
   if (!localServer || fsState.isReadonly) return
-  // todo
-  console.time('save server')
-  const worlds = [(localServer as any).overworld] as Array<import('prismarine-world').world.World>
-  await Promise.all([localServer.writeLevelDat(), savePlayers(autoSave), ...worlds.map(async world => world.saveNow())])
-  console.timeEnd('save server')
+  const run = async () => {
+    if (!localServer || fsState.isReadonly) return
+    try {
+      console.time('save server')
+      const worlds = [(localServer as any).overworld] as Array<import('prismarine-world').world.World>
+      await Promise.all([localServer.writeLevelDat(), savePlayers(autoSave), ...worlds.map(async world => world.saveNow())])
+      console.timeEnd('save server')
+    } catch (err) {
+      // an unhandled rejection here used to break the loading screen; a failed background save must not stop the game
+      console.warn('Failed to save the world', err)
+    }
+  }
+  saveChain = saveChain.then(run, run)
+  await saveChain
 }
 export const disconnect = async () => {
   if (localServer) {
