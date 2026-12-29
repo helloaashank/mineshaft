@@ -93,6 +93,27 @@ const ensureDirExists = async (dir: string) => {
     }
   }
 }
+// callback-style fs.mkdir (used by promisify(fs.mkdir) in flying-squid world storage) bypasses the fs.promises proxy above:
+// BrowserFS ignores { recursive: true } and never calls back when a parent folder is missing (for example DIM-1/region for the Nether)
+const browserFsMkdir = fs.mkdir.bind(fs)
+//@ts-expect-error callback overloads differ from the promise proxy below
+fs.mkdir = (dirPath: string, optionsOrCallback: any, maybeCallback?: any) => {
+  const callback = typeof optionsOrCallback === 'function' ? optionsOrCallback : maybeCallback
+  const options = typeof optionsOrCallback === 'function' ? undefined : optionsOrCallback
+  if (options && typeof options === 'object' && options.recursive && typeof dirPath === 'string' && callback) {
+    let target = dirPath.startsWith('/') ? dirPath : '/' + dirPath
+    const toRemap = Object.entries(forceRedirectPaths).find(([from]) => target.startsWith(from))
+    if (toRemap) target = target.replace(toRemap[0], toRemap[1])
+    const readonly = fsState.isReadonly && !(target.startsWith('/data') && !fsState.inMemorySave)
+    if (readonly) {
+      callback(null)
+      return
+    }
+    void ensureDirExists(target).then(() => callback(null), (err) => callback(err))
+    return
+  }
+  return browserFsMkdir(dirPath, optionsOrCallback, maybeCallback)
+}
 //@ts-expect-error
 fs.promises = new Proxy(browserFsPromises, {
   get (target, p: string, receiver) {
