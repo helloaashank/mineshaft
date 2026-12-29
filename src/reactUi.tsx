@@ -85,6 +85,7 @@ import { isPlayground, urlParams } from './playgroundIntegration'
 import { withInjectableUi } from './react/extendableSystem'
 import { hadReactUiRegistered } from './clientMods'
 import { Inventory } from './react/inventory/Inventory'
+import { Analytics } from '@vercel/analytics/react'
 
 const isFirefox = ua.getBrowser().name === 'Firefox'
 if (isFirefox) {
@@ -242,6 +243,7 @@ const AppBase = () => {
   return (
     <UIProvider scale={scale}>
       <div>
+        {process.env.SINGLE_FILE_BUILD !== 'true' && <Analytics />}
         <ButtonAppProvider>
           <RobustPortal to={document.body}>
             <div className='overlay-bottom-scaled'>
