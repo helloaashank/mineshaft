@@ -1,9 +1,9 @@
 {
   "version": 1,
   "defaultHost": "<from-proxy>",
-  "defaultProxy": "https://proxy.__GAME_DOMAIN__",
+  "defaultProxy": "https://pwc.koyeb.app",
   "defaultProxies": [
-    "https://proxy.__GAME_DOMAIN__"
+    "https://pwc.koyeb.app"
   ],
   "mapsProvider": "https://maps.__GAME_DOMAIN__/",
   "skinTexturesProxy": "",
