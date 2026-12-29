@@ -605,6 +605,8 @@ const updateAllReplacableTextures = async () => {
   inventoryBundledConfig.clearOverrides()
   if (basePath) {
     for (const texPath of allTexturePaths) {
+      // High-res packs (Faithful 32x) draw GUI textures at 2x pixel size, but the inventory renderer uses 16x atlas coordinates
+      if (texPath.startsWith('gui/')) continue
       const fsPath = `${basePath}/assets/minecraft/textures/${texPath}`
       if (await existsAsync(fsPath)) {
         const file = await fs.promises.readFile(fsPath, 'base64')
