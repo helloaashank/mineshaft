@@ -1,0 +1,14 @@
+diff --git a/src/index.js b/src/index.js
+index 921d9d9d660c46252e9e65660d2b92ffc2d7d461..1a83bd75894e15088e50c2b0aedf172bfefc9564 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -18,7 +18,8 @@ const chunkImplementations = {
+     1.19: () => require('./pc/1.18/chunk'),
+     '1.20': () => require('./pc/1.18/chunk'),
+     1.21: () => require('./pc/1.18/chunk'),
+-    26.1: () => require('./pc/1.18/chunk')
++    26.1: () => require('./pc/1.18/chunk'),
++    26.4: () => require('./pc/1.18/chunk')
+   },
+   bedrock: {
+     0.14: () => require('./bedrock/0.14/chunk'),

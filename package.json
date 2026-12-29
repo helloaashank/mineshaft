@@ -224,7 +224,8 @@
       "mineflayer-item-map-downloader@1.2.0": "patches/mineflayer-item-map-downloader@1.2.0.patch",
       "minecraft-protocol": "patches/minecraft-protocol@1.68.0.patch",
       "@zardoy/flying-squid@0.0.148": "patches/@zardoy__flying-squid@0.0.148.patch",
-      "mineflayer": "patches/mineflayer@8.0.0.patch"
+      "mineflayer": "patches/mineflayer@8.0.0.patch",
+      "prismarine-chunk@1.41.0": "patches/prismarine-chunk@1.41.0.patch"
     },
     "ignoredBuiltDependencies": [
       "canvas",

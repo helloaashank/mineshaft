@@ -39,6 +39,9 @@ patchedDependencies:
   pixelarticons@1.8.1:
     hash: 533230072bc402f425c86abd3d0356fe087b14cab2a254d93f419b083f2d8dfa
     path: patches/pixelarticons@1.8.1.patch
+  prismarine-chunk@1.41.0:
+    hash: 5f4afc3da9e1ca2d3980a3d5fdd7966b78bacc1f8e6994c16ea4606b5b2be884
+    path: patches/prismarine-chunk@1.41.0.patch
 
 importers:
 
@@ -11538,7 +11541,7 @@ snapshots:
       node-gzip: 1.1.2
       node-rsa: 1.1.1
       prismarine-block: https://codeload.github.com/zardoy/prismarine-block/tar.gz/401a296892fbde312ade34685fdc2db3d31668ad
-      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826
+      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826(patch_hash=5f4afc3da9e1ca2d3980a3d5fdd7966b78bacc1f8e6994c16ea4606b5b2be884)
       prismarine-entity: 2.5.0
       prismarine-item: 1.18.0
       prismarine-nbt: 2.8.0
@@ -11574,7 +11577,7 @@ snapshots:
       mkdirp: 2.1.6
       node-gzip: 1.1.2
       node-rsa: 1.1.1
-      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826
+      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826(patch_hash=5f4afc3da9e1ca2d3980a3d5fdd7966b78bacc1f8e6994c16ea4606b5b2be884)
       prismarine-entity: 2.5.0
       prismarine-item: 1.18.0
       prismarine-nbt: 2.8.0
@@ -12571,7 +12574,7 @@ snapshots:
   diamond-square@https://codeload.github.com/zardoy/diamond-square/tar.gz/cfaad2d1d5909fdfa63c8cc7bc05fb5e87782d71:
     dependencies:
       minecraft-data: https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3
-      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826
+      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826(patch_hash=5f4afc3da9e1ca2d3980a3d5fdd7966b78bacc1f8e6994c16ea4606b5b2be884)
       prismarine-registry: 1.12.0
       random-seed: 0.3.0
       vec3: 0.1.10
@@ -14805,7 +14808,7 @@ snapshots:
       prismarine-biome: 1.3.0(minecraft-data@https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3)(prismarine-registry@1.11.0)
       prismarine-block: https://codeload.github.com/zardoy/prismarine-block/tar.gz/401a296892fbde312ade34685fdc2db3d31668ad
       prismarine-chat: 1.11.0
-      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826
+      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826(patch_hash=5f4afc3da9e1ca2d3980a3d5fdd7966b78bacc1f8e6994c16ea4606b5b2be884)
       prismarine-entity: 2.5.0
       prismarine-item: 1.18.0
       prismarine-nbt: 2.7.0
@@ -15431,7 +15434,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  prismarine-chunk@https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826:
+  prismarine-chunk@https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826(patch_hash=5f4afc3da9e1ca2d3980a3d5fdd7966b78bacc1f8e6994c16ea4606b5b2be884):
     dependencies:
       prismarine-biome: 1.4.0(prismarine-registry@1.12.0)
       prismarine-block: https://codeload.github.com/zardoy/prismarine-block/tar.gz/401a296892fbde312ade34685fdc2db3d31668ad
@@ -15477,7 +15480,7 @@ snapshots:
   prismarine-provider-anvil@https://codeload.github.com/zardoy/prismarine-provider-anvil/tar.gz/c4c47c0ffcc6cebcc85a414d73b1795cbfa2c6b9:
     dependencies:
       prismarine-block: https://codeload.github.com/zardoy/prismarine-block/tar.gz/401a296892fbde312ade34685fdc2db3d31668ad
-      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826
+      prismarine-chunk: https://codeload.github.com/zardoy/prismarine-chunk/tar.gz/136e6db9bef0ef7bafc3a7cd37b17cce12d4c826(patch_hash=5f4afc3da9e1ca2d3980a3d5fdd7966b78bacc1f8e6994c16ea4606b5b2be884)
       prismarine-nbt: 2.7.0
       uint4: 0.1.2
       vec3: 0.1.10
