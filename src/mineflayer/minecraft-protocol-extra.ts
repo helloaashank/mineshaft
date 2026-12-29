@@ -27,7 +27,17 @@ export const pingServerVersion = async (ip: string, port?: number, mergeOptions:
     }),
     new Promise<void>((resolve, reject) => {
       fakeClient.on('error', (err) => {
-        reject(new Error(err.message ?? err))
+        const message = String(err?.message ?? err)
+        // A sleeping server (for example Aternos) answers the status ping with protocol -1, version name "Offline"
+        if (/Unsupported protocol version '-?1'/.test(message)) {
+          reject(new Error('This server is offline right now. Start it in your server panel (for Aternos, press Start) and wait until it is online, then try again.'))
+          return
+        }
+        if (message.startsWith('Unsupported protocol version')) {
+          reject(new Error('The server uses a Minecraft version this game does not support yet.'))
+          return
+        }
+        reject(new Error(message))
       })
       if (mergeOptions.stream) {
         mergeOptions.stream.on('end', (err) => {
