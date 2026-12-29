@@ -33,6 +33,7 @@ export default () => {
       createClick={async () => {
         // create new world
         const { title, type, version, plugins, seed, gameMode } = creatingWorldState
+        const isNether = type === 'nether'
         // todo display path in ui + disable if exist
         const savePath = await uniqueFileNameFromWorldName(title, getWorldsPath())
         await mkdirRecursive(savePath)
@@ -44,9 +45,11 @@ export default () => {
             levelName: title,
             version,
             generation: {
-              name: type,
+              // world type "nether": the normal noise generator (real nether: terrain, lava, structures), the player starts in the nether (startInNether, see playerLogin.js)
+              name: isNether ? 'noise' : type,
               options: seed === '' ? {} : { seed }
             },
+            ...(isNether ? { startInNether: true } : {}),
             'worldFolder': savePath,
             gameMode: gameModes.indexOf(gameMode), // survival default
           },

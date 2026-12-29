@@ -14,3 +14,101 @@ index 6c7d1355553ef500d6d5b157e7b1835a1ca4fabf..fc3a10a69eb5a82622379670c550bc55
      };
      const PLANTISH = /(^|_)(grass|bush|flowers?|litter|mushroom|fern|vines?|petals|sprouts?|roots|sapling|tulip|dandelion|poppy|orchid|allium|azure_bluet|cornflower|lily|peony|lilac|rose|dripleaf|hanging_moss|wildflowers|firefly|sweet_berry|torchflower|pitcher|eyeblossom|cactus_flower|dry_grass)(_|$)/;
      const woodSuffix = /_(log|wood|planks|slab|stairs|fence|fence_gate|door|trapdoor|button|pressure_plate|sign|leaves)$/;
+diff --git a/dist/lib/modules/portal.js b/dist/lib/modules/portal.js
+--- a/dist/lib/modules/portal.js
++++ b/dist/lib/modules/portal.js
+@@ -81,10 +81,7 @@
+         const free = async (y) => (await world.getBlockType(new vec3_1.Vec3(x, y, z))) === 0;
+         const ok = async (y) => solidType(await world.getBlockType(new vec3_1.Vec3(x, y - 1, z))) && await free(y) && await free(y + 1) && await free(y + 2);
+         if (world.environment === 'nether') {
+-            for (let y = 70; y <= max - 8; y++)
+-                if (await ok(y))
+-                    return y;
+-            for (let y = 69; y >= min + 8; y--)
++            for (let y = Math.min(118, max - 8); y >= min + 8; y--)
+                 if (await ok(y))
+                     return y;
+             return 70;
+@@ -94,6 +91,27 @@
+                 return y;
+         return 80;
+     }
++    /** nether: standable spot below the bedrock roof (y <= 118) near the column; nearby columns are tried too because a column can be solid up to the roof */
++    async function findNetherSpot(world, x, z) {
++        const min = world['min_y'] ?? 0;
++        const top = Math.min(118, MAX_Y(world) - 8);
++        const ok = async (cx, y, cz) => solidType(await world.getBlockType(new vec3_1.Vec3(cx, y - 1, cz)))
++            && await world.getBlockType(new vec3_1.Vec3(cx, y, cz)) === 0
++            && await world.getBlockType(new vec3_1.Vec3(cx, y + 1, cz)) === 0
++            && await world.getBlockType(new vec3_1.Vec3(cx, y + 2, cz)) === 0;
++        for (let r = 0; r <= 6; r++) {
++            for (let dx = -r; dx <= r; dx++)
++                for (let dz = -r; dz <= r; dz++) {
++                    if (Math.max(Math.abs(dx), Math.abs(dz)) !== r)
++                        continue;
++                    const cx = x + dx, cz = z + dz;
++                    for (let y = top; y >= min + 8; y--)
++                        if (await ok(cx, y, cz))
++                            return { x: cx, y, z: cz };
++                }
++        }
++        return { x, y: Math.min(70, top), z };
++    }
+     /** a 4x5 obsidian frame (plane x) with portal blocks inside, a platform below and free space around; returns the portal record */
+     async function buildNetherPortal(world, x, y, z) {
+         const bottom = [];
+@@ -151,9 +169,16 @@
+         if (best)
+             return best;
+         await world.getColumn(x >> 4, z >> 4);
+-        const y = await findStandY(world, Math.floor(x), Math.floor(z));
+-        await buildNetherPortal(world, Math.floor(x), y, Math.floor(z));
+-        return new vec3_1.Vec3(Math.floor(x) + 1, y, Math.floor(z) + 0.5);
++        let px = Math.floor(x), pz = Math.floor(z), y;
++        if (world.environment === 'nether') {
++            // the nether roof is at y = 127: never build the arrival portal on top of it
++            ({ x: px, y, z: pz } = await findNetherSpot(world, px, pz));
++        }
++        else {
++            y = await findStandY(world, px, pz);
++        }
++        await buildNetherPortal(world, px, y, pz);
++        return new vec3_1.Vec3(px + 1, y, pz + 0.5);
+     }
+     serv.netherPortalNear = portalNear;
+     /** where a player standing at `from` (in the world `fromWorld`) arrives when sent to `world` without an explicit position (/mv tp, /changeworld) */
+@@ -166,6 +191,10 @@
+         const x = Math.floor((from?.x ?? 0) * scale);
+         const z = Math.floor((from?.z ?? 0) * scale);
+         await world.getColumn(x >> 4, z >> 4);
++        if (world.environment === 'nether') {
++            const spot = await findNetherSpot(world, x, z);
++            return new vec3_1.Vec3(spot.x + 0.5, spot.y, spot.z + 0.5);
++        }
+         return new vec3_1.Vec3(x + 0.5, await findStandY(world, x, z), z + 0.5);
+     };
+     // ---------------------------------------------------------------------------------------------- portals in the save
+diff --git a/dist/lib/modules/playerLogin.js b/dist/lib/modules/playerLogin.js
+--- a/dist/lib/modules/playerLogin.js
++++ b/dist/lib/modules/playerLogin.js
+@@ -220,6 +220,11 @@
+         //@ts-ignore remove position only-getter
+         delete player.position;
+         playerData = await playerDat.read(player.uuid, async () => {
++            // world type "nether": a new player starts inside the nether world (noise generator), not on top of the nether roof
++            if (settings.startInNether && serv.netherworld) {
++                player.world = serv.netherworld;
++                return await serv.worldEntryPoint(serv.netherworld, serv.overworld, { x: 0, z: 0 });
++            }
+             // when data does not exist
+             player.world = serv.overworld;
+             await player.findSpawnPoint();
+@@ -229,7 +234,7 @@
+         await player.findSpawnPoint();
+         // Set world based on saved dimension data, fallback to overworld
+         const rawDimension = playerData?.player?.dimension;
+-        const savedDimension = typeof rawDimension === 'number' ? (rawDimension === -1 ? 'nether' : rawDimension === 1 ? 'end' : 'overworld') : String(rawDimension ?? 'overworld').replace(/^(minecraft|flyingsquid):/, '');
++        const savedDimension = typeof rawDimension === 'number' ? (rawDimension === -1 ? 'nether' : rawDimension === 1 ? 'end' : 'overworld') : String(rawDimension ?? (settings.startInNether && serv.netherworld ? 'nether' : 'overworld')).replace(/^(minecraft|flyingsquid):/, '');
+         player.world = (savedDimension === 'the_nether' || savedDimension === 'nether') ? serv.netherworld : (savedDimension === 'the_end' || savedDimension === 'end') ? serv.endworld : (serv.worlds[savedDimension] ?? serv.overworld);
+         if (!player.disconnected) {
+             // it's possible player gets kicked during login process ; don't add them to the server
