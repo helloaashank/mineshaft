@@ -86,6 +86,7 @@ import { withInjectableUi } from './react/extendableSystem'
 import { hadReactUiRegistered } from './clientMods'
 import { Inventory } from './react/inventory/Inventory'
 import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 
 const isFirefox = ua.getBrowser().name === 'Firefox'
 if (isFirefox) {
@@ -244,6 +245,7 @@ const AppBase = () => {
     <UIProvider scale={scale}>
       <div>
         {process.env.SINGLE_FILE_BUILD !== 'true' && <Analytics />}
+        {process.env.SINGLE_FILE_BUILD !== 'true' && <SpeedInsights />}
         <ButtonAppProvider>
           <RobustPortal to={document.body}>
             <div className='overlay-bottom-scaled'>
