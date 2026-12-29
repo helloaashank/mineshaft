@@ -223,7 +223,8 @@
       "pixelarticons@1.8.1": "patches/pixelarticons@1.8.1.patch",
       "mineflayer-item-map-downloader@1.2.0": "patches/mineflayer-item-map-downloader@1.2.0.patch",
       "minecraft-protocol": "patches/minecraft-protocol@1.68.0.patch",
-      "@zardoy/flying-squid@0.0.148": "patches/@zardoy__flying-squid@0.0.148.patch"
+      "@zardoy/flying-squid@0.0.148": "patches/@zardoy__flying-squid@0.0.148.patch",
+      "minecraft-data@3.117.0": "patches/minecraft-data@3.117.0.patch"
     },
     "ignoredBuiltDependencies": [
       "canvas",
