@@ -583,22 +583,15 @@ const updateAllReplacableTextures = async () => {
       document.body.style.setProperty(varName, '')
     }
   }
-  const setCustomPicture = async (key: string, path: string) => {
-    let contents = resourcesContentOriginal[key]
-    if (await existsAsync(path)) {
-      const file = await fs.promises.readFile(path, 'base64')
-      const dataUrl = `data:image/png;base64,${file}`
-      contents = dataUrl
-    }
-    appReplacableResources[key].content = contents
-  }
   const vars = Object.entries(appReplacableResources).filter(([, x]) => x.cssVar)
   for (const [key, { cssVar, cssVarRepeat, resourcePackPath }] of vars) {
+    // High-res packs (Faithful 32x) draw GUI sheets at 2x pixel size, but the menu and HUD use 16x atlas coordinates
+    const isGuiTexture = resourcePackPath.startsWith('minecraft/textures/gui/')
     const resPath = `${basePath}/assets/${resourcePackPath}`
     if (cssVar) {
-      await setCustomCss(resPath, cssVar, cssVarRepeat ?? 1)
+      await setCustomCss(isGuiTexture ? null : resPath, cssVar, cssVarRepeat ?? 1)
     }
-    await setCustomPicture(key, resPath)
+    appReplacableResources[key].content = isGuiTexture ? resourcesContentOriginal[key] : (await existsAsync(resPath) ? await fs.promises.readFile(resPath, 'base64') : resourcesContentOriginal[key])
   }
 
   // Apply resource-pack overrides for inventory GUI textures via the bundled config
