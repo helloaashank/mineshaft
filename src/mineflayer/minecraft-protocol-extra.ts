@@ -1,5 +1,32 @@
 import EventEmitter from 'events'
 import clientAutoVersion from 'minecraft-protocol/src/client/autoVersion'
+import minecraftPing from 'minecraft-protocol/src/ping'
+import supportedVersions from '../supportedVersions.mjs'
+
+const SERVER_OFFLINE_MESSAGE = 'This server is offline right now. Start it in your server panel (for Aternos, press Start) and wait until it is online, then try again.'
+
+/** A sleeping server (for example Aternos) answers with protocol -1, version name "Offline" or not at all for old pings */
+const isServerOfflineStatus = (response: any) => {
+  return response?.version?.protocol === -1 || /offline/i.test(String(response?.version?.name ?? '')) || /offline/i.test(JSON.stringify(response?.description ?? ''))
+}
+
+/** Some sleeping servers do not answer the old preferred ping. Ask again with the newest supported version to tell offline apart from a network error */
+const checkServerOfflineWithLatestVersion = async (host: string, port: number | undefined, stream?: any) => {
+  try {
+    const latestVersion = supportedVersions.at(-1)!
+    const response = await minecraftPing({
+      host,
+      port: port ?? 25565,
+      version: latestVersion,
+      noPongTimeout: 5000,
+      closeTimeout: 10_000,
+      ...(stream ? { stream } : {})
+    })
+    return isServerOfflineStatus(response)
+  } catch {
+    return false
+  }
+}
 
 export const pingServerVersion = async (ip: string, port?: number, mergeOptions: Record<string, any> = {}) => {
   const fakeClient = new EventEmitter() as any
@@ -28,16 +55,22 @@ export const pingServerVersion = async (ip: string, port?: number, mergeOptions:
     new Promise<void>((resolve, reject) => {
       fakeClient.on('error', (err) => {
         const message = String(err?.message ?? err)
-        // A sleeping server (for example Aternos) answers the status ping with protocol -1, version name "Offline"
-        if (/Unsupported protocol version '-?1'/.test(message)) {
-          reject(new Error('This server is offline right now. Start it in your server panel (for Aternos, press Start) and wait until it is online, then try again.'))
-          return
+        const fail = async () => {
+          if (/Unsupported protocol version '-?1'/.test(message)) {
+            reject(new Error(SERVER_OFFLINE_MESSAGE))
+            return
+          }
+          if (message.startsWith('Unsupported protocol version')) {
+            reject(new Error('The server uses a Minecraft version this game does not support yet.'))
+            return
+          }
+          if (await checkServerOfflineWithLatestVersion(ip, port, mergeOptions.stream)) {
+            reject(new Error(SERVER_OFFLINE_MESSAGE))
+            return
+          }
+          reject(new Error(message))
         }
-        if (message.startsWith('Unsupported protocol version')) {
-          reject(new Error('The server uses a Minecraft version this game does not support yet.'))
-          return
-        }
-        reject(new Error(message))
+        void fail()
       })
       if (mergeOptions.stream) {
         mergeOptions.stream.on('end', (err) => {
