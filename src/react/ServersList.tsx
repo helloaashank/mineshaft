@@ -19,9 +19,20 @@ export const getDefaultProxies = () => {
   return defaultProxies?.length ? defaultProxies : defaultProxy ? [defaultProxy] : []
 }
 
+/** Placeholder URLs left in old saved settings from an earlier build must not break the connection */
+const isPlaceholderProxy = (proxy: string) => proxy.includes('__GAME_DOMAIN__')
+
 /** Saved proxies or, if user never touched them, defaults from config (auto-select when there are several) */
 export const getProxiesData = (): SavedProxiesData => {
-  if (appStorage.proxiesData) return appStorage.proxiesData
+  const saved = appStorage.proxiesData
+  if (saved) {
+    const proxies = saved.proxies.filter(proxy => !isPlaceholderProxy(proxy))
+    if (proxies.length === saved.proxies.length) return saved
+    if (proxies.length > 0) {
+      const selected = proxies.includes(saved.selected) ? saved.selected : proxies[0]
+      return { proxies, selected, isAutoSelect: saved.isAutoSelect }
+    }
+  }
   const proxies = getDefaultProxies()
   return { proxies, selected: proxies[0] ?? '', isAutoSelect: proxies.length > 1 }
 }
