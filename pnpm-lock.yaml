@@ -28,7 +28,7 @@ patchedDependencies:
     hash: f234250739d5895e9e5bae0f46e9edc2e09ca86a0f29e4ccdabe4b4859440050
     path: patches/@zardoy__flying-squid@0.0.148.patch
   minecraft-protocol:
-    hash: d9288eda8a44e905117279c0a6b2ca4b15bf62935b753a66dc23d82aaf6e646f
+    hash: 6ce609ecad4d5b5e436ed735b2af27f10915d5a147d227d4a5ee1c03a8ce9307
     path: patches/minecraft-protocol@1.68.0.patch
   mineflayer:
     hash: 3948ff09bf9e11a56956adce4583fa9aaa8027d5e730b07705dade92f0d33260
@@ -175,7 +175,7 @@ importers:
         version: 0.1.48(@xmcl/text-component@2.1.3)(mc-assets@0.2.91)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       minecraft-protocol:
         specifier: github:VolmitSoftware/node-minecraft-protocol#fe86af72c5331c37adf5501d2bff57f938f5ba6e
-        version: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=d9288eda8a44e905117279c0a6b2ca4b15bf62935b753a66dc23d82aaf6e646f)(encoding@0.1.13)
+        version: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=6ce609ecad4d5b5e436ed735b2af27f10915d5a147d227d4a5ee1c03a8ce9307)(encoding@0.1.13)
       minecraft-renderer:
         specifier: ^0.1.157
         version: 0.1.157(@types/react@18.3.18)(contro-max@0.1.12(typescript@5.5.4))(mc-assets@0.2.91)(minecraft-data@https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3)(react@18.3.1)(three@0.184.0)
@@ -11535,7 +11535,7 @@ snapshots:
       long: 5.3.1
       mc-bridge: 0.1.3(minecraft-data@https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3)
       minecraft-data: https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3
-      minecraft-protocol: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=d9288eda8a44e905117279c0a6b2ca4b15bf62935b753a66dc23d82aaf6e646f)(encoding@0.1.13)
+      minecraft-protocol: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=6ce609ecad4d5b5e436ed735b2af27f10915d5a147d227d4a5ee1c03a8ce9307)(encoding@0.1.13)
       minecraft-worldgen: 0.1.7
       mkdirp: 2.1.6
       node-gzip: 1.1.2
@@ -11573,7 +11573,7 @@ snapshots:
       flatmap: 0.0.3
       long: 5.3.1
       minecraft-data: https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3
-      minecraft-protocol: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=d9288eda8a44e905117279c0a6b2ca4b15bf62935b753a66dc23d82aaf6e646f)(encoding@0.1.13)
+      minecraft-protocol: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=6ce609ecad4d5b5e436ed735b2af27f10915d5a147d227d4a5ee1c03a8ce9307)(encoding@0.1.13)
       mkdirp: 2.1.6
       node-gzip: 1.1.2
       node-rsa: 1.1.1
@@ -14432,7 +14432,7 @@ snapshots:
     dependencies:
       '@zardoy/flying-squid': 0.0.49(encoding@0.1.13)
       exit-hook: 2.2.1
-      minecraft-protocol: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=d9288eda8a44e905117279c0a6b2ca4b15bf62935b753a66dc23d82aaf6e646f)(encoding@0.1.13)
+      minecraft-protocol: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=6ce609ecad4d5b5e436ed735b2af27f10915d5a147d227d4a5ee1c03a8ce9307)(encoding@0.1.13)
       mineflayer: https://codeload.github.com/zardoy/mineflayer/tar.gz/b8ed1f7e4b0dc13ce0565fa8fbcaef7325f1a17a(patch_hash=3948ff09bf9e11a56956adce4583fa9aaa8027d5e730b07705dade92f0d33260)(encoding@0.1.13)
       prismarine-item: 1.18.0
       ws: 8.18.1
@@ -14722,7 +14722,7 @@ snapshots:
     optionalDependencies:
       mc-assets: 0.2.91
 
-  minecraft-protocol@https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=d9288eda8a44e905117279c0a6b2ca4b15bf62935b753a66dc23d82aaf6e646f)(encoding@0.1.13):
+  minecraft-protocol@https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=6ce609ecad4d5b5e436ed735b2af27f10915d5a147d227d4a5ee1c03a8ce9307)(encoding@0.1.13):
     dependencies:
       '@types/node-rsa': 1.1.4
       '@types/readable-stream': 4.0.18
@@ -14803,7 +14803,7 @@ snapshots:
     dependencies:
       '@nxg-org/mineflayer-physics-util': https://codeload.github.com/zardoy/mineflayer-physics-utils/tar.gz/1e85cac18755db32c3f7e58af76bd200f0907048(vec3@0.1.10)
       minecraft-data: https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3
-      minecraft-protocol: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=d9288eda8a44e905117279c0a6b2ca4b15bf62935b753a66dc23d82aaf6e646f)(encoding@0.1.13)
+      minecraft-protocol: https://codeload.github.com/VolmitSoftware/node-minecraft-protocol/tar.gz/fe86af72c5331c37adf5501d2bff57f938f5ba6e(patch_hash=6ce609ecad4d5b5e436ed735b2af27f10915d5a147d227d4a5ee1c03a8ce9307)(encoding@0.1.13)
       mojangson: 2.0.4
       prismarine-biome: 1.3.0(minecraft-data@https://codeload.github.com/VolmitSoftware/node-minecraft-data/tar.gz/bbe210b599c71b1a69255e632157bf660ba566f3)(prismarine-registry@1.11.0)
       prismarine-block: https://codeload.github.com/zardoy/prismarine-block/tar.gz/401a296892fbde312ade34685fdc2db3d31668ad
