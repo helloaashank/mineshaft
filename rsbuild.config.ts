@@ -301,6 +301,8 @@ const appConfig = defineConfig({
                     fs.copyFileSync('./assets/favicon.png', './dist/favicon.png')
                     fs.copyFileSync('./assets/playground.html', './dist/playground.html')
                     fs.copyFileSync('./assets/manifest.json', './dist/manifest.json')
+                    fs.copyFileSync('./assets/robots.txt', './dist/robots.txt')
+                    fs.copyFileSync('./assets/sitemap.xml', './dist/sitemap.xml')
                     fs.copyFileSync('./assets/config.html', './dist/config.html')
                     fs.copyFileSync('./assets/google42e405840dececb5.html', './dist/google42e405840dececb5.html')
                     fs.copyFileSync('./assets/debug-inputs.html', './dist/debug-inputs.html')
