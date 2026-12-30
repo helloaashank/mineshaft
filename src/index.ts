@@ -79,6 +79,7 @@ import { loadInMemorySave } from './react/SingleplayerProvider'
 
 import flyingSquidEvents from './flyingSquidEvents'
 import { enableNaturalMobSpawning } from './naturalMobSpawning'
+import { enableSpawnEggs } from './spawnEggs'
 import { showNotification } from './react/NotificationProvider'
 import { saveToBrowserMemory } from './react/PauseScreen'
 import './devReload'
@@ -540,6 +541,7 @@ export async function connect (connectOptions: ConnectOptions) {
       })
       flyingSquidEvents()
       enableNaturalMobSpawning(localServer)
+      enableSpawnEggs(localServer)
     }
 
     if (connectOptions.authenticatedAccount) username = 'you'
