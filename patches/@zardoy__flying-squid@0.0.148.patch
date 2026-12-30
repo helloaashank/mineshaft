@@ -112,8 +112,6 @@ diff --git a/dist/lib/modules/playerLogin.js b/dist/lib/modules/playerLogin.js
          player.world = (savedDimension === 'the_nether' || savedDimension === 'nether') ? serv.netherworld : (savedDimension === 'the_end' || savedDimension === 'end') ? serv.endworld : (serv.worlds[savedDimension] ?? serv.overworld);
          if (!player.disconnected) {
              // it's possible player gets kicked during login process ; don't add them to the server
-
-
 diff --git a/dist/lib/modules/pvp.js b/dist/lib/modules/pvp.js
 --- a/dist/lib/modules/pvp.js
 +++ b/dist/lib/modules/pvp.js
