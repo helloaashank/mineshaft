@@ -363,6 +363,14 @@ const appConfig = defineConfig({
                         await prep()
                     })
                     build.onAfterBuild(async () => {
+                        // Fill in the configurable site URL for SEO tags.
+                        const siteUrl = (process.env.SITE_URL || 'https://mineshaft-game.vercel.app').replace(/\/$/, '')
+                        for (const f of ['./dist/index.html', './dist/robots.txt', './dist/sitemap.xml']) {
+                            if (!fs.existsSync(f)) continue
+                            const c = fs.readFileSync(f, 'utf8')
+                            const n = c.replaceAll('__SITE_URL__', siteUrl)
+                            if (n !== c) fs.writeFileSync(f, n, 'utf8')
+                        }
                         // The production build is a static client only: never ship dev/test folders,
                         // legacy server files or internal configs in dist.
                         for (const entry of ['e2e', '.storybook', 'experiments', 'docs-assets', 'docs', '.cursor', 'server.js', 'config.mcraft-only.json', 'Dockerfile', 'Dockerfile.proxy']) {
