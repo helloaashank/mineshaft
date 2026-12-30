@@ -114,4 +114,105 @@ export const enableMobDefs = (server: any) => {
   for (const mob of Object.values(server.entities ?? {}) as any[]) {
     if (mob?.type === 'mob') apply(mob)
   }
+
+  // Loot drops for mobs that flying-squid does not define (spawn-egg mobs).
+  // flying-squid already drops items for its own MOB_DEFS, so skip those.
+  const DROPS: Record<string, Array<[string, number, number, number?]>> = {
+    wither: [['nether_star', 1, 1]],
+    iron_golem: [['iron_ingot', 3, 5], ['poppy', 0, 2]],
+    snow_golem: [['snowball', 0, 15]],
+    shulker: [['shulker_shell', 0, 1, 0.5]],
+    phantom: [['phantom_membrane', 0, 1]],
+    evoker: [['totem_of_undying', 1, 1]],
+    vex: [],
+    guardian: [['prismarine_shard', 0, 2], ['prismarine_crystals', 0, 1], ['cod', 0, 1]],
+    elder_guardian: [['prismarine_shard', 0, 2], ['prismarine_crystals', 0, 1], ['wet_sponge', 0, 1, 0.25], ['cod', 0, 1]],
+    ravager: [],
+    pillager: [['emerald', 0, 1, 0.25]],
+    vindicator: [['emerald', 0, 1, 0.25]],
+    witch: [],
+    warden: [],
+    ender_dragon: [],
+    happy_ghast: [],
+    copper_golem: [],
+    camel: [],
+    donkey: [['leather', 0, 2]],
+    mule: [['leather', 0, 2]],
+    horse: [],
+    skeleton_horse: [['bone', 0, 2]],
+    zombie_horse: [['rotten_flesh', 0, 2]],
+    llama: [['leather', 0, 2]],
+    trader_llama: [['leather', 0, 2]],
+    panda: [['bamboo', 1, 2]],
+    polar_bear: [['cod', 0, 2], ['salmon', 0, 2]],
+    goat: [],
+    axolotl: [],
+    allay: [],
+    sniffer: [['torchflower_seeds', 1, 1, 0.5]],
+    armadillo: [['armadillo_scute', 0, 1]],
+    bee: [],
+    fox: [],
+    ocelot: [],
+    cat: [],
+    parrot: [],
+    bat: [],
+    frog: [],
+    tadpole: [],
+    turtle: [],
+    squid: [['ink_sac', 1, 3]],
+    glow_squid: [['glow_ink_sac', 1, 3]],
+    dolphin: [],
+    cod: [['cod', 1, 1]],
+    salmon: [['salmon', 1, 1]],
+    pufferfish: [['pufferfish', 1, 1]],
+    tropical_fish: [['tropical_fish', 1, 1]],
+    nautilus: [],
+    zombie_nautilus: [['rotten_flesh', 0, 2]],
+    strider: [['string', 0, 2]],
+    zoglin: [['rotten_flesh', 0, 2], ['leather', 0, 1]],
+    breeze: [['breeze_rod', 1, 2]],
+    creaking: [],
+    bogged: [['bone', 0, 2], ['arrow', 0, 2]],
+    parched: [['bone', 0, 2], ['arrow', 0, 2]],
+    camel_husk: [],
+    blaze: [],
+    ghast: [],
+    magma_cube: [],
+    slime: [],
+    creeper: [],
+    spider: [],
+    cave_spider: [],
+    silverfish: [],
+    endermite: [],
+    enderman: [],
+    wither_skeleton: [],
+    skeleton: [],
+    stray: [],
+    zombie: [],
+    husk: [],
+    drowned: [],
+    zombified_piglin: [],
+    piglin: [],
+    piglin_brute: [],
+    hoglin: [],
+  }
+
+  server.on('mobDied', (mob: any, killer: any) => {
+    try {
+      if (!mob) return
+      const name = String(mob.name ?? '').toLowerCase()
+      // flying-squid already handles drops for its own defs
+      const def = server.defOf ? server.defOf(mob.name) : undefined
+      if (def && def.drops) return
+      const drops = DROPS[name]
+      if (!drops) return
+      for (const entry of drops) {
+        const [item, min, max, chance] = entry
+        if (chance !== undefined && Math.random() > chance) continue
+        const count = (min === max) ? min : (min + Math.floor(Math.random() * (max - min + 1)))
+        if (count <= 0) continue
+        try { server.dropItem(mob.world, mob.position.offset(0, 0.5, 0), item, count) } catch { /* ignore */ }
+      }
+    } catch { /* ignore */ }
+  })
 }

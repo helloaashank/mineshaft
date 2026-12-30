@@ -81,6 +81,7 @@ import flyingSquidEvents from './flyingSquidEvents'
 import { enableNaturalMobSpawning } from './naturalMobSpawning'
 import { enableSpawnEggs } from './spawnEggs'
 import { enableMobDefs } from './mobDefs'
+import { enableConstructionSummoning } from './constructionSummoning'
 import { showNotification } from './react/NotificationProvider'
 import { saveToBrowserMemory } from './react/PauseScreen'
 import './devReload'
@@ -544,6 +545,7 @@ export async function connect (connectOptions: ConnectOptions) {
       enableNaturalMobSpawning(localServer)
       enableSpawnEggs(localServer)
       enableMobDefs(localServer)
+      enableConstructionSummoning(localServer)
     }
 
     if (connectOptions.authenticatedAccount) username = 'you'
