@@ -18,13 +18,8 @@ const EXTRA_DIST_FILES = ['threeWorker.js', 'threeWorker.js.map'] as const
  * versions fail to mesh ("genuinely blind mesh").
  */
 async function patchMesherVersionMap (mesherPath: string): Promise<void> {
-  let content: string
-  try {
-    content = await readFile(mesherPath, 'utf8')
-  } catch {
-    return
-  }
-  if (content.includes('26.4:()=>fi()')) return
+  const content = await readFile(mesherPath, 'utf8').catch(() => '')
+  if (!content || content.includes('26.4:()=>fi()')) return
   const patched = content.replace(/26\.1:\(\)=>fi\(\)/g, '26.1:()=>fi(),26.2:()=>fi(),26.3:()=>fi(),26.4:()=>fi()')
   if (patched !== content) await writeFile(mesherPath, patched, 'utf8')
 }
