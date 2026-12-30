@@ -303,6 +303,7 @@ const appConfig = defineConfig({
                     fs.copyFileSync('./assets/manifest.json', './dist/manifest.json')
                     fs.copyFileSync('./assets/how-to-play.html', './dist/how-to-play.html')
                     fs.copyFileSync('./assets/crafting.html', './dist/crafting.html')
+                    fs.copyFileSync('./assets/mobs.html', './dist/mobs.html')
                     fs.copyFileSync('./assets/theme.css', './dist/theme.css')
                     fs.copyFileSync('./assets/robots.txt', './dist/robots.txt')
                     fs.copyFileSync('./assets/sitemap.xml', './dist/sitemap.xml')
@@ -367,7 +368,7 @@ const appConfig = defineConfig({
                     build.onAfterBuild(async () => {
                         // Fill in the configurable site URL for SEO tags.
                         const siteUrl = (process.env.SITE_URL || 'https://mineshaft-game.vercel.app').replace(/\/$/, '')
-                        for (const f of ['./dist/index.html', './dist/robots.txt', './dist/sitemap.xml', './dist/how-to-play.html', './dist/crafting.html']) {
+                        for (const f of ['./dist/index.html', './dist/robots.txt', './dist/sitemap.xml', './dist/how-to-play.html', './dist/crafting.html', './dist/mobs.html']) {
                             if (!fs.existsSync(f)) continue
                             const c = fs.readFileSync(f, 'utf8')
                             const n = c.replaceAll('__SITE_URL__', siteUrl)
