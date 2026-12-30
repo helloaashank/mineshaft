@@ -110,34 +110,78 @@ index e23f25f..a1e1f7b 100644
 @@ -196,7 +196,7 @@ module.exports = function (client, options) {
      if (mcData.supportFeature('useChatSessions')) {
        const tsDelta = BigInt(Date.now()) - packet.timestamp
-    #Ybë6ÓÍœ…ªìrëS…ëh¢V¥­æÊ¶§NŠÞiÛazjÞiÛh¢Z.¶›­‰Ük0˜„Ïvaøž•Û-v‹­¡÷ìzÞ¹çxÚXÚÜÝ[KËÈKŒŒKJÂˆXÚÛ›ÝÛYÙYMËÈ
-ÍËÈ[Ù[K™^ÜÈH[˜Ý[Ûˆ
-ÛY[Ü[ÛœÊHÂˆY\ÜØYÙKˆ[Y\Ý[\ˆÜ[ÛœË[Y\Ý[\ˆØ[ˆÜ[ÛœËœØ[‹HÚYÛ˜]\™NˆÛY[œ›Ùš[RÙ^\ÈÈÛY[œÚYÛ“Y\ÜØYÙJY\ÜØYÙKÜ[ÛœË[Y\Ý[\Ü[ÛœËœØ[Ü[ÛœËœ™]šY]ÊHˆY™™\‹˜[ØÊ
-KŠÈÚYÛ˜]\™NˆÛY[œ›Ùš[RÙ^\ÈÈ]ØZ]ÛY[œÚYÛ“Y\ÜØYÙJY\ÜØYÙKÜ[ÛœË[Y\Ý[\Ü[ÛœËœØ[Ü[ÛœËœ™]šY]ÊHˆY™™\‹˜[ØÊ
-KˆÚYÛ™Y™]šY]ÎˆÜ[ÛœË™Y™]šY]Ëˆ™]š[Ý\ÓY\ÜØYÙ\ÎˆÛY[—Û\ÝÙY[“Y\ÜØYÙ\Ë›X\
-
-JHOˆ
-ÂˆY\ÜØYÙTÙ[™\ŽˆKœÙ[™\‹™Y™ˆKYÚ]KÜÜ˜ËØÛY[Ù[˜Üž\šœÈ‹ÜÜ˜ËØÛY[Ù[˜Üž\šœÂš[™^ŒXÙ™‹‹˜ŒXLY˜ˆL‹KKHKÜÜ˜ËØÛY[Ù[˜Üž\šœÂŠÊÊÈ‹ÜÜ˜ËØÛY[Ù[˜Üž\šœÂMLËÈ
-ÍLËLH[Ù[K™^ÜÈH[˜Ý[Ûˆ
-ÛY[Ü[ÛœÊHÂˆYˆ
-XÚÙ]œÙ\™\’YOOH	ËIÊHÂˆXYÊ	Õ\ÈÙ\™\ˆ\X\œÈÈ™H[ˆÛ›[™HÙ\™\ˆ[™[ÝH\™H›ÝšY[™È›È\ÜÝÛÜ™H]][XØ][ÛˆÚ[›Ø˜X›H˜Z[	ÊBˆB‹HÙ[™[˜Üž\[Û’Ù^T™\ÜÛœÙJ
-BŠÈÛY[™[™
-	Õ\ÈÙ\™\ˆ\X\œÈÈ™H[ˆÛ›[™HÙ\™\ˆ[™[ÝH\™H›ÝšY[™È›È]][XØ][Û‹ˆžH]][XØ][™Èš\œÝ‰ÊBŠÈËÈÙ[™[˜Üž\[Û’Ù^T™\ÜÛœÙJ
-BŠÈËÈÛY[›Û˜ÙJ	ÜÙ]ØÛÛ\™\ÜÚ[Û‰Ë
-
-HOˆÂŠÈËÈÛX\•[Y[Ý]
-ÙÚ[•[Y[Ý]
-BŠÈËÈJBˆBˆˆ[˜Ý[ÛˆÛ’›Ú[”Ù\™\”™\ÜÛœÙH
-\œŠHÂ™Y™ˆKYÚ]KÜÜ˜ËØÛY[ÜYÚ[Ú[›™[ËšœÈ‹ÜÜ˜ËØÛY[ÜYÚ[Ú[›™[ËšœÂš[™^ÌYXK‹ÙŽYLHL‹KKHKÜÜ˜ËØÛY[ÜYÚ[Ú[›™[ËšœÂŠÊÊÈ‹ÜÜ˜ËØÛY[ÜYÚ[Ú[›™[ËšœÂMMËÈ
-ÍMËÈ[Ù[K™^ÜÈH[˜Ý[Ûˆ
-ÛY[Ü[ÛœÊHÂˆžHÂˆXÚÙ]™]HH›ÝËœ\œÙTXÚÙ]Y™™\ŠÚ[›™[XÚÙ]™]JK™]BˆHØ]Ú
-\œ›ÜŠHÂ‹HÛY[™[Z]
-	Ù\œ›Ü‰Ë\œ›ÜŠBŠÈÛY[™[Z]
-	Ù\œ›Ü‰Ë\œ›Ü‹ÈÝ\ÝÛT^[ØYˆXÚÙ]JBˆ™]\›‚ˆBˆB‚™Y™ˆKYÚ]KÜÜ˜ËØÛY[ÛÙÚ[“Ü[ÛœËšœÈ‹ÜÜ˜ËØÛY[ÛÙÚ[“Ü[ÛœËšœÂ‹KKHKÜÜ˜ËØÛY[ÛÙÚ[“Ü[ÛœËšœÂŠÊÊÈ‹ÜÜ˜ËØÛY[ÛÙÚ[“Ü[ÛœËšœÂMËÈ
-ÍËÈ[˜Ý[Ûˆ\SÙÚ[“Ü[ÛœÈ
-ÛY[Ü[ÛœÊHÂˆYˆ
-Ü[ÛœÈ	ˆŠHÂ‹HYˆ
-ÛY[œ[™[™ÐÛÛ\™\ÜÚ[Û•™\ÚÛOH[
-H›ÝÈ™]È\œ›ÜŠ	ÔÙ\™\ˆ™\]Y\ÝYÛÛ\™\ÜÚ[Ûˆ™Y›Ü™HÙ[™[™È]È™\ÚÛ	ÊBŠÈYˆ
-ÛY[œ[™[™ÐÛÛ\™\ÜÚ[Û•™\ÚÛOH[
-HÛY[œ[™[™ÐÛÛ\™\ÜÚ[Û•™\ÚÛHM‚ˆÛY[˜ÛÛ\™\ÜÚ[Û•™\ÚÛHÛY[œ[™[™ÐÛÛ\™\ÜÚ[Û•™\ÚÛˆ[]HÛY[œ[™[™ÐÛÛ\™\ÜÚ[Û•™\ÚÛˆB
+       const expired = !packet.timestamp || tsDelta > messageExpireTime || tsDelta < 0
+-      const verified = packet.signature && !packet.unsignedChatContent && updateAndValidateSession(packet.senderUuid, packet.plainMessage, packet.signature, packet.index, packet.previousMessages, packet.salt, packet.timestamp) && !expired
++      const verified = false && packet.signature && !packet.unsignedChatContent && updateAndValidateSession(packet.senderUuid, packet.plainMessage, packet.signature, packet.index, packet.previousMessages, packet.salt, packet.timestamp) && !expired
+       if (verified) client._signatureCache.push(packet.signature)
+       client.emit('playerChat', {
+         globalIndex: packet.globalIndex,
+@@ -407,7 +407,7 @@ module.exports = function (client, options) {
+     }
+   }
+ 
+-  client._signedChat = (message, options = {}) => {
++  client._signedChat = async (message, options = {}) => {
+     options.timestamp = options.timestamp || BigInt(Date.now())
+     options.salt = options.salt || 1n
+ 
+@@ -452,7 +452,7 @@ module.exports = function (client, options) {
+         message,
+         timestamp: options.timestamp,
+         salt: options.salt,
+-        signature: (client.profileKeys && client._session) ? client.signMessage(message, options.timestamp, options.salt, undefined, acknowledgements) : undefined,
++        signature: (client.profileKeys && client._session) ? await client.signMessage(message, options.timestamp, options.salt, undefined, acknowledgements) : undefined,
+         offset: client._lastSeenMessages.pending,
+         checksum, // 1.21.5+
+         acknowledged
+@@ -467,7 +467,7 @@ module.exports = function (client, options) {
+         message,
+         timestamp: options.timestamp,
+         salt: options.salt,
+-        signature: client.profileKeys ? client.signMessage(message, options.timestamp, options.salt, options.preview) : Buffer.alloc(0),
++        signature: client.profileKeys ? await client.signMessage(message, options.timestamp, options.salt, options.preview) : Buffer.alloc(0),
+         signedPreview: options.didPreview,
+         previousMessages: client._lastSeenMessages.map((e) => ({
+           messageSender: e.sender,
+diff --git a/src/client/encrypt.js b/src/client/encrypt.js
+index 61cdbdb..b61a1fb 100644
+--- a/src/client/encrypt.js
++++ b/src/client/encrypt.js
+@@ -53,7 +53,11 @@ module.exports = function (client, options) {
+         if (packet.serverId !== '-') {
+           debug('This server appears to be an online server and you are providing no password, the authentication will probably fail')
+         }
+-        sendEncryptionKeyResponse()
++        client.end('This server appears to be an online server and you are providing no authentication. Try authenticating first.')
++        // sendEncryptionKeyResponse()
++        // client.once('set_compression', () => {
++        //   clearTimeout(loginTimeout)
++        // })
+       }
+ 
+       function onJoinServerResponse (err) {
+diff --git a/src/client/pluginChannels.js b/src/client/pluginChannels.js
+index 671eb45..7f69f51 100644
+--- a/src/client/pluginChannels.js
++++ b/src/client/pluginChannels.js
+@@ -57,7 +57,7 @@ module.exports = function (client, options) {
+         try {
+           packet.data = proto.parsePacketBuffer(channel, packet.data).data
+         } catch (error) {
+-          client.emit('error', error)
++          client.emit('error', error, { customPayload: packet })
+           return
+         }
+       }
+diff --git a/src/client/loginOptions.js b/src/client/loginOptions.js
+--- a/src/client/loginOptions.js
++++ b/src/client/loginOptions.js
+@@ -6,7 +6,7 @@
+     delete client.pendingEncryption
+   }
+   if (options & 2) {
+-    if (client.pendingCompressionThreshold == null) throw new Error('Server requested compression before sending its threshold')
++    if (client.pendingCompressionThreshold == null) client.pendingCompressionThreshold = 256
+     client.compressionThreshold = client.pendingCompressionThreshold
+     delete client.pendingCompressionThreshold
+   }
