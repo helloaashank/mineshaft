@@ -3,82 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.png">
     <link rel="stylesheet" href="/theme.css">
     <title>Minecraft Biomes Guide: Types, Resources, and Tips — Mineshaft</title>
     <link rel="canonical" href="__SITE_URL__/biomes">
-    <meta name="description" content="Minecraft biomes guide for Mineshaft: plains, forest, desert, taiga, mountains, ocean, caves, and the Nether. Find resources and plan your base.">
+    <meta name="description" content="Minecraft biomes guide for Mineshaft: plains, forest, desert, taiga, mountains, ocean, swamp, beach, caves, the Nether, and the End. Find resources and plan your base.">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#349474">
+    <meta name="theme-color" content="#3fbf7f">
     <meta property="og:title" content="Minecraft Biomes Guide: Types, Resources, and Tips — Mineshaft">
     <meta property="og:type" content="article">
     <meta property="og:url" content="__SITE_URL__/biomes">
-    <meta property="og:description" content="Minecraft biomes guide: plains, forest, desert, taiga, mountains, ocean, caves, and the Nether.">
-    <meta property="og:image" content="__SITE_URL__/loading-bg.jpg">
+    <meta property="og:description" content="Plains, forest, desert, taiga, mountains, ocean, swamp, beach, caves, the Nether, and the End.">
+    <meta property="og:image" content="__SITE_URL__/img/biomes.jpg">
     <meta property="og:site_name" content="Mineshaft">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Minecraft Biomes Guide: Types, Resources, and Tips — Mineshaft">
-    <meta name="twitter:description" content="Minecraft biomes guide: plains, forest, desert, taiga, mountains, ocean, caves, and the Nether.">
-    <meta name="twitter:image" content="__SITE_URL__/loading-bg.jpg">
+    <meta name="twitter:description" content="Plains, forest, desert, taiga, mountains, ocean, swamp, beach, caves, the Nether, and the End.">
+    <meta name="twitter:image" content="__SITE_URL__/img/biomes.jpg">
     <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Article","headline":"Minecraft Biomes Guide: Types, Resources, and Tips","url":"__SITE_URL__/biomes","description":"Minecraft biomes guide: plains, forest, desert, taiga, mountains, ocean, caves, and the Nether.","author":{"@type":"Organization","name":"Mineshaft"},"publisher":{"@type":"Organization","name":"Mineshaft"}}
+      {"@context":"https://schema.org","@type":"Article","headline":"Minecraft Biomes Guide: Types, Resources, and Tips","url":"__SITE_URL__/biomes","image":"__SITE_URL__/img/biomes.jpg","description":"Plains, forest, desert, taiga, mountains, ocean, swamp, beach, caves, the Nether, and the End.","author":{"@type":"Organization","name":"Mineshaft"},"publisher":{"@type":"Organization","name":"Mineshaft"}}
     </script>
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"__SITE_URL__/"},{"@type":"ListItem","position":2,"name":"Biomes","item":"__SITE_URL__/biomes"}]}
     </script>
 </head>
-<body>
-    <nav class="nav">
-        <a href="/">Mineshaft</a>
-        <a href="/how-to-play">How to Play</a>
-        <a href="/crafting">Crafting</a>
-        <a href="/mobs">Mobs</a>
-        <a href="/biomes">Biomes</a>
-    </nav>
-    <main class="container">
-        <h1>Minecraft Biomes Guide</h1>
-        <p>Biomes are areas with their own land, plants, and weather. Each one gives different blocks and animals. This guide shows what to look for in each biome. Play free at <a href="/">the home page</a>.</p>
-
-        <h2>Overworld Biomes</h2>
-        <div class="card">
-            <table style="width:100%;border-collapse:collapse">
-                <thead><tr><th style="text-align:left">Biome</th><th style="text-align:left">What you find</th><th style="text-align:left">Good for</th></tr></thead>
-                <tbody>
-                    <tr><td>Plains</td><td>Grass, flowers, cows, sheep, pigs, horses</td><td>A safe first base</td></tr>
-                    <tr><td>Forest</td><td>Trees, wood, mushrooms, wolves</td><td>Wood and building</td></tr>
-                    <tr><td>Desert</td><td>Sand, cacti, sandstone, rabbits</td><td>Sand and glass</td></tr>
-                    <tr><td>Taiga</td><td>Spruce trees, snow, wolves, foxes</td><td>Spruce wood and snow</td></tr>
-                    <tr><td>Mountains</td><td>Stone, ores, snow, goats</td><td>Mining and views</td></tr>
-                    <tr><td>Ocean</td><td>Water, fish, squid, sand, gravel</td><td>Fishing and sand</td></tr>
-                    <tr><td>Swamp</td><td>Dark water, vines, slimes, witches</td><td>Slime and swamp trees</td></tr>
-                    <tr><td>Beach</td><td>Sand, gravel, water</td><td>A flat place to build</td></tr>
-                </tbody>
-            </table>
+<body class="site">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/"><img src="/favicon.png" alt="" width="32" height="32">Mineshaft</a>
+            <nav class="nav" aria-label="Main">
+                <a href="/how-to-play">How to Play</a>
+                <a href="/crafting">Crafting</a>
+                <a href="/mobs">Mobs</a>
+                <a href="/biomes" class="active">Biomes</a>
+            </nav>
+            <a class="btn btn-play" href="/">Play Free</a>
         </div>
+    </header>
 
-        <h2>Caves and the Nether</h2>
-        <ul>
-            <li><strong>Caves:</strong> Dark tunnels under the surface. They hold coal, iron, and other ores. Light them with torches to stop hostile spawns.</li>
-            <li><strong>Nether:</strong> A hot land you reach through a portal made of obsidian. It has lava, quartz, and netherite. It also has blazes, ghasts, and piglins.</li>
-            <li><strong>The End:</strong> A dark island with endermen and the Ender Dragon. You reach it with an End portal.</li>
-        </ul>
+    <section class="hero">
+        <img class="hero-bg" src="/img/biomes.jpg" alt="Voxel block landscape with forest, desert cacti, snowy mountains, and ocean shore" width="1392" height="752">
+        <div class="hero-inner">
+            <span class="eyebrow">World Guide</span>
+            <h1>Minecraft Biomes Guide</h1>
+            <p class="lead">Biomes are areas with their own land, plants, animals, and weather. Each one gives different blocks and resources. This guide shows what you find in each biome and where to build your base.</p>
+            <div class="hero-meta"><span>Overworld biomes</span><span>Caves, Nether, and End</span><span>About 6 min read</span></div>
+        </div>
+    </section>
 
-        <h2>How to Find a Biome</h2>
-        <ul>
-            <li>Walk in one direction and watch the land and trees change.</li>
-            <li>Use a map to mark where you find useful biomes.</li>
-            <li>Build a base near water and wood. You can travel to other biomes later.</li>
-        </ul>
+    <div class="layout">
+        <main class="content">
+            <p>The world of Mineshaft is not one flat map. It is a patchwork of biomes. Walk in one direction and the ground, trees, and sky change around you. Some biomes are safe and green. Some are dry, cold, or full of danger. Knowing them helps you find the blocks you need and pick a good spot for your first base.</p>
 
-        <h2>Tips</h2>
-        <ul>
-            <li>Plains and forest are good places for your first base.</li>
-            <li>Bring a bed or torches to set your spawn point in a new biome.</li>
-            <li>In the desert, watch for cacti. They hurt when you touch them.</li>
-            <li>In the Nether, bring a bow and food. Ghasts can knock you into lava.</li>
-        </ul>
+            <h2 id="overworld-biomes">Overworld Biomes</h2>
+            <p>The Overworld is the main world where you spawn. It has eight common biomes.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Biome</th><th>What you find</th><th>Good for</th></tr></thead>
+                    <tbody>
+                        <tr><td>Plains</td><td>Grass, flowers, cows, sheep, pigs, horses</td><td>A safe first base and easy food</td></tr>
+                        <tr><td>Forest</td><td>Oak and birch trees, wood, mushrooms, wolves</td><td>Wood and building</td></tr>
+                        <tr><td>Desert</td><td>Sand, cacti, sandstone, rabbits, desert temples</td><td>Sand, glass, and loot</td></tr>
+                        <tr><td>Taiga</td><td>Spruce trees, snow, wolves, foxes</td><td>Spruce wood and snow</td></tr>
+                        <tr><td>Mountains</td><td>Stone, ores, snow, goats, deep caves</td><td>Mining and a wide view</td></tr>
+                        <tr><td>Ocean</td><td>Water, fish, squid, sand, gravel, kelp</td><td>Fishing and sand</td></tr>
+                        <tr><td>Swamp</td><td>Dark water, vines, slimes, witches, sugar cane</td><td>Slimeballs and swamp trees</td></tr>
+                        <tr><td>Beach</td><td>Sand, gravel, water, sugar cane</td><td>A flat place to build</td></tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <p><a href="/">Play Mineshaft now</a> · <a href="/mobs">Mobs</a> · <a href="/crafting">Crafting</a> · <a href="/how-to-play">How to Play</a></p>
-    </main>
-    <footer>Mineshaft — a free voxel game in your browser.</footer>
+            <h2 id="resources">Where to Find Key Resources</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Resource</th><th>Best place to look</th></tr></thead>
+                    <tbody>
+                        <tr><td>Wood</td><td>Forest and taiga</td></tr>
+                        <tr><td>Sand and glass</td><td>Desert and beach</td></tr>
+                        <tr><td>Cobblestone and ore</td><td>Mountains and caves</td></tr>
+                        <tr><td>Wool and food</td><td>Plains</td></tr>
+                        <tr><td>Slimeballs</td><td>Swamp and deep caves</td></tr>
+                        <tr><td>Fish</td><td>Ocean and rivers</td></tr>
+                        <tr><td>Cactus</td><td>Desert</td></tr>
+                        <tr><td>Spruce wood</td><td>Taiga</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="caves-nether-end">Caves, the Nether, and the End</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Caves</h3>
+                    <p>Dark tunnels under the surface. They hold coal, iron, copper, and deeper down, gold, redstone, and diamond. Bring a stack of torches and a good pickaxe. Light the tunnels to stop hostile spawns.</p>
+                </div>
+                <div class="card">
+                    <h3>The Nether</h3>
+                    <p>A hot land reached through an obsidian portal. It has lava lakes, quartz, glowstone, and ancient debris for netherite. It also has blazes, ghasts, and piglins. Bring a bow, food, and fire resistance.</p>
+                </div>
+                <div class="card">
+                    <h3>Ocean</h3>
+                    <p>Water biomes cover large areas. Dive for sand, gravel, clay, and kelp. Ocean monuments hold sponges and gold. Carry a bucket of water or a potion to breathe longer.</p>
+                </div>
+                <div class="card">
+                    <h3>The End</h3>
+                    <p>A dark island in another dimension. Endermen walk here, and the Ender Dragon guards the center. You reach it through an End portal. Bring blocks to climb the obsidian towers and a bow.</p>
+                </div>
+            </div>
+
+            <h2 id="where-to-build">Where to Build Your Base</h2>
+            <p>The best first base sits in plains or forest, near water and trees. You get easy food, plenty of wood, and flat ground for a house. Later, you can build small outposts in far biomes for mining and exploration.</p>
+            <ul>
+                <li><strong>Plains:</strong> flat ground, animals for food and wool, an easy place to start.</li>
+                <li><strong>Forest:</strong> wood right outside your door, but clear some trees for flat space.</li>
+                <li><strong>Mountains:</strong> a great view and ore nearby, but steep ground and snow.</li>
+                <li><strong>Desert:</strong> flat and open, but no wood and no animals. Bring your own supplies.</li>
+            </ul>
+
+            <h2 id="finding-biomes">How to Find a Biome</h2>
+            <ul>
+                <li>Walk in one direction and watch the land and trees change.</li>
+                <li>Use a map to mark useful biomes, villages, and your base.</li>
+                <li>Build a base near water and wood. Travel to other biomes once you have iron tools.</li>
+                <li>Use a boat on water and roads or tunnels on land for faster travel.</li>
+            </ul>
+
+            <h2 id="tips">Biome Tips</h2>
+            <div class="card">
+                <ul>
+                    <li>Plains and forest are the best places for your first base.</li>
+                    <li>Bring a bed and torches to set your spawn in a new biome.</li>
+                    <li>In the desert, watch for cacti. They hurt when you touch them.</li>
+                    <li>In the Nether, bring a bow and food. Ghasts can knock you into lava.</li>
+                    <li>In a swamp, expect slimes at night and witches near swamp huts.</li>
+                    <li>In the ocean, keep a slot free for a boat. It is faster than swimming.</li>
+                </ul>
+            </div>
+
+            <h2 id="next">Where to Go Next</h2>
+            <div class="grid-2">
+                <a class="card" href="/crafting" style="display:block;color:inherit">
+                    <h3>Crafting recipes →</h3>
+                    <p class="muted">Turn biome resources into tools.</p>
+                </a>
+                <a class="card" href="/mobs" style="display:block;color:inherit">
+                    <h3>Mobs and drops →</h3>
+                    <p class="muted">Which mobs live in each biome.</p>
+                </a>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <nav class="card toc" aria-label="On this page">
+                <div class="toc-title">On this page</div>
+                <ul>
+                    <li><a href="#overworld-biomes">Overworld Biomes</a></li>
+                    <li><a href="#resources">Where to Find Resources</a></li>
+                    <li><a href="#caves-nether-end">Caves, Nether, and the End</a></li>
+                    <li><a href="#where-to-build">Where to Build Your Base</a></li>
+                    <li><a href="#finding-biomes">How to Find a Biome</a></li>
+                    <li><a href="#tips">Biome Tips</a></li>
+                </ul>
+            </nav>
+            <div class="card play-card">
+                <div class="play-card-title">Play Mineshaft</div>
+                <p>Free in your browser. No download.</p>
+                <a class="btn" href="/">Play now</a>
+            </div>
+            <nav class="card links-card" aria-label="More guides">
+                <div class="toc-title">More guides</div>
+                <a href="/how-to-play">How to play</a>
+                <a href="/crafting">Crafting recipes</a>
+                <a href="/mobs">Mobs and drops</a>
+            </nav>
+        </aside>
+    </div>
+
+    <section class="cta-band">
+        <div class="cta-band-inner">
+            <div>
+                <h2>Pick a biome and build</h2>
+                <p>Start in a new world and see what you find.</p>
+            </div>
+            <a class="btn" href="/">Play Mineshaft Free</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <span>Mineshaft — a free voxel game in your browser.</span>
+            <nav aria-label="Footer">
+                <a href="/">Play</a>
+                <a href="/how-to-play">How to Play</a>
+                <a href="/crafting">Crafting</a>
+                <a href="/mobs">Mobs</a>
+                <a href="/biomes">Biomes</a>
+            </nav>
+        </div>
+    </footer>
 </body>
 </html>
