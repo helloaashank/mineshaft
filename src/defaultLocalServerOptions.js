@@ -6,7 +6,7 @@ module.exports = {
   'max-players': 10,
   'online-mode': false,
   'gameMode': 0,
-  'difficulty': 0,
+  'difficulty': 1,
   'worldFolder': 'world',
   'pluginsFolder': true,
   // todo set sid, disable entities auto-spawn
