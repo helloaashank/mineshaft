@@ -2,13 +2,16 @@ import {
   RENDERER_DEFAULT_OPTIONS,
   RENDERER_OPTIONS_META
 } from 'minecraft-renderer/src/graphicsBackend/rendererDefaultOptions'
-
-/** iPhone / iPad (an iPad asks for the desktop site and calls itself a Mac, but has a touch screen) */
-const isIosDevice = typeof navigator !== 'undefined' &&
-  (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+import { currentPerformanceDeviceInfo, getDeviceDefaultOverrides, getDevicePerformanceProfile } from './performanceTier'
 
 /** phone or tablet: the main pointer is a finger (touchscreen laptops with a mouse/trackpad stay desktop) */
 const isTouchPrimaryDevice = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches
+
+/**
+ * Lighter defaults for phones and weak phone GPUs (weak GPU, hidden GPU name, or 4 GB RAM or less).
+ * The goal is a steady frame rate on a phone; every value is still a normal setting the player can change.
+ */
+const deviceDefaults = getDeviceDefaultOverrides(getDevicePerformanceProfile(currentPerformanceDeviceInfo()))
 
 export const defaultOptions = {
   renderDistance: 2,
@@ -46,11 +49,10 @@ export const defaultOptions = {
   debugLogNotFrequentPackets: false,
   unimplementedContainers: false,
   ...RENDERER_DEFAULT_OPTIONS,
+  ...deviceDefaults,
   // lighter defaults: basic animated textures (no per-frame blending), adaptive pacing on, unload chunks sooner
   animatedTextures: 'basic' as 'off' | 'basic' | 'smooth',
   autoSmoothness: true,
-  /** keeping the frame for screenshots (F2) costs GPU work; iPhones and iPads skip it by default (Render > Advanced: Screenshot Buffer) */
-  preserveDrawingBuffer: !isIosDevice,
   enabledResourcepack: null as string | null,
   useVersionsTextures: 'latest',
   serverResourcePacks: 'prompt' as 'prompt' | 'always' | 'never',

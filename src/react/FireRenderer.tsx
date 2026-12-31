@@ -12,15 +12,15 @@ export default () => {
   const [currentTextureIndex, setCurrentTextureIndex] = useState(0)
 
   useEffect(() => {
+    // no frame loop while the player is not on fire
+    if (!onFire || fireTextures.length === 0) return undefined
     let animationFrameId: number
     let lastTextureUpdate = 0
 
     const updateTexture = (timestamp: number) => {
-      if (onFire && fireTextures.length > 0) {
-        if (timestamp - lastTextureUpdate >= TEXTURE_UPDATE_INTERVAL) {
-          setCurrentTextureIndex(prev => (prev + 1) % fireTextures.length)
-          lastTextureUpdate = timestamp
-        }
+      if (timestamp - lastTextureUpdate >= TEXTURE_UPDATE_INTERVAL) {
+        setCurrentTextureIndex(prev => (prev + 1) % fireTextures.length)
+        lastTextureUpdate = timestamp
       }
       animationFrameId = requestAnimationFrame(updateTexture)
     }
