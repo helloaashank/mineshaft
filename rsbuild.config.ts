@@ -23,6 +23,7 @@ import supportedVersions from './src/supportedVersions.mjs'
 import { startWsServer } from './scripts/wsServer'
 import { applyWatermarkPackagesToConfig } from './scripts/watermarkLockfilePins'
 import { copyMesherArtifacts } from './scripts/copyMesherWorkers'
+import { buildNews } from './scripts/buildNews.mjs'
 
 const SINGLE_FILE_BUILD = process.env.SINGLE_FILE_BUILD === 'true'
 /** smaller single file build (`pnpm build-single-file-slim`): clipped Minecraft versions, only the structures of SLIM_STRUCTURES (no villages, ...) in the bundled worldgen data, no voice chat, no polyfills */
@@ -311,6 +312,7 @@ const appConfig = defineConfig({
                     fs.copyFileSync('./assets/theme.css', './dist/theme.css')
                     fs.copyFileSync('./assets/robots.txt', './dist/robots.txt')
                     fs.copyFileSync('./assets/sitemap.xml', './dist/sitemap.xml')
+                    buildNews()
                     fs.copyFileSync('./assets/config.html', './dist/config.html')
                     fs.copyFileSync('./assets/google42e405840dececb5.html', './dist/google42e405840dececb5.html')
                     fs.copyFileSync('./assets/debug-inputs.html', './dist/debug-inputs.html')
@@ -372,7 +374,8 @@ const appConfig = defineConfig({
                     build.onAfterBuild(async () => {
                         // Fill in the configurable site URL for SEO tags.
                         const siteUrl = (process.env.SITE_URL || 'https://mineshaft-game.vercel.app').replace(/\/$/, '')
-                        for (const f of ['./dist/index.html', './dist/robots.txt', './dist/sitemap.xml', './dist/how-to-play.html', './dist/crafting.html', './dist/mobs.html', './dist/biomes.html']) {
+                        const newsFiles = fs.existsSync('./dist/news') ? fs.readdirSync('./dist/news').map(f => `./dist/news/${f}`) : []
+                        for (const f of ['./dist/index.html', './dist/robots.txt', './dist/sitemap.xml', './dist/how-to-play.html', './dist/crafting.html', './dist/mobs.html', './dist/biomes.html', './dist/news.html', './dist/feed.xml', ...newsFiles]) {
                             if (!fs.existsSync(f)) continue
                             const c = fs.readFileSync(f, 'utf8')
                             const n = c.replaceAll('__SITE_URL__', siteUrl)
