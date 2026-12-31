@@ -208,13 +208,13 @@ function siteHeader() {
             <nav class="nav" aria-label="Main">
                 ${nav}
             </nav>
-            <a class="btn btn-play" href="/">Play Free</a>
+            <a class="btn btn-play" href="/play">Play Free</a>
         </div>
     </header>`
 }
 
 function siteFooter() {
-    const links = [{ href: '/', label: 'Play' }, ...NAV_ITEMS].map(i => `<a href="${i.href}">${i.label}</a>`).join('\n                ')
+    const links = [{ href: '/play', label: 'Play' }, ...NAV_ITEMS].map(i => `<a href="${i.href}">${i.label}</a>`).join('\n                ')
     return `<footer>
         <div class="footer-inner">
             <span>Mineshaft — a free voxel game in your browser.</span>
@@ -232,7 +232,7 @@ function ctaBand() {
                 <h2>Ready to start digging?</h2>
                 <p>Open the game and create your first world. No download, no sign-up.</p>
             </div>
-            <a class="btn" href="/">Play Mineshaft Free</a>
+            <a class="btn" href="/play">Play Mineshaft Free</a>
         </div>
     </section>`
 }
@@ -307,7 +307,7 @@ function newsSidebar({ latest, activeCategory }) {
             <div class="card play-card">
                 <div class="play-card-title">Play Mineshaft</div>
                 <p>Free in your browser. No download.</p>
-                <a class="btn" href="/">Play now</a>
+                <a class="btn" href="/play">Play now</a>
             </div>
             <nav class="card links-card" aria-label="Guides">
                 <div class="toc-title">Guides</div>
@@ -445,7 +445,7 @@ ${post.html}            </article>
             <div class="card play-card">
                 <div class="play-card-title">Play Mineshaft</div>
                 <p>Free in your browser. No download.</p>
-                <a class="btn" href="/">Play now</a>
+                <a class="btn" href="/play">Play now</a>
             </div>
             <nav class="card links-card" aria-label="More posts">
                 <div class="toc-title">More posts</div>

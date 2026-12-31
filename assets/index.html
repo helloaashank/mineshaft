@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/favicon.png">
+    <link rel="stylesheet" href="/theme.css">
+    <title>Mineshaft — Free Voxel Game in Your Browser</title>
+    <link rel="canonical" href="__SITE_URL__/">
+    <meta name="description" content="Mineshaft is a free voxel sandbox game you play in your browser. Mine, craft, build, fight mobs, and join servers. No download needed. Try the game preview, see the controls, features, snapshots, and FAQs.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#3fbf7f">
+    <meta property="og:title" content="Mineshaft — Free Voxel Game in Your Browser">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="__SITE_URL__/">
+    <meta property="og:description" content="A free voxel sandbox in your browser: mining, building, mobs, and multiplayer. No download needed.">
+    <meta property="og:image" content="__SITE_URL__/img/game-preview.jpg">
+    <meta property="og:site_name" content="Mineshaft">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mineshaft — Free Voxel Game in Your Browser">
+    <meta name="twitter:description" content="A free voxel sandbox in your browser: mining, building, mobs, and multiplayer. No download needed.">
+    <meta name="twitter:image" content="__SITE_URL__/img/game-preview.jpg">
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Mineshaft","url":"__SITE_URL__/","description":"A free voxel sandbox game you play in your browser.","applicationCategory":"Game","operatingSystem":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"genre":"Sandbox"}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"__SITE_URL__/"}]}
+    </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {"@type":"Question","name":"Is Mineshaft free to play?","acceptedAnswer":{"@type":"Answer","text":"Yes. Mineshaft is free to play in your browser. You do not need an account, a credit card, or a download."}},
+        {"@type":"Question","name":"Do I need to install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Open the page in a modern browser and the game loads there. If you play on a slow connection or often, open it once and the game can keep files for faster loading next time."}},
+        {"@type":"Question","name":"Does Mineshaft work on a phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. The game supports touch controls on phones and tablets, and keyboard and mouse on a desktop or laptop. A larger screen is easier for building."}},
+        {"@type":"Question","name":"Are my worlds saved?","acceptedAnswer":{"@type":"Answer","text":"Yes. Single-player worlds are saved in your browser. You can also load a Minecraft Java Edition world save file from your computer and keep playing it here."}},
+        {"@type":"Question","name":"Can I play with friends?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can join multiplayer servers, or open your own world to other players on a local network. The single-player mode works without a connection after the first load."}},
+        {"@type":"Question","name":"Can I load my Minecraft world saves?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the folder button on the main menu to open a world save from your computer. The game loads the world in your browser and saves changes to it."}},
+        {"@type":"Question","name":"Does Mineshaft work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the game has loaded once, you can start single-player worlds without a connection. Multiplayer servers need a connection."}},
+        {"@type":"Question","name":"Is Mineshaft the official Minecraft game?","acceptedAnswer":{"@type":"Answer","text":"No. Mineshaft is an independent voxel game and is not made by or connected to Mojang Studios or Microsoft."}}
+      ]}
+    </script>
+</head>
+<body class="site">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/"><img src="/favicon.png" alt="" width="32" height="32">Mineshaft</a>
+            <nav class="nav" aria-label="Main">
+                <a href="/how-to-play">How to Play</a>
+                <a href="/crafting">Crafting</a>
+                <a href="/mobs">Mobs</a>
+                <a href="/biomes">Biomes</a>
+                <a href="/news" class="nav-news">News &amp; Guides</a>
+            </nav>
+            <a class="btn btn-play" href="/play">Play Free</a>
+        </div>
+    </header>
+
+    <section class="landing-top">
+        <div class="landing-grid">
+            <div class="game-preview" id="game-preview">
+                <div class="preview-stage" id="preview-stage">
+                    <button type="button" class="preview-poster" id="preview-poster" aria-label="Start the Mineshaft game preview">
+                        <img src="/img/game-preview.jpg" alt="A Mineshaft game view with a player, a horse, a cow, and a sandstone shore" width="1280" height="800">
+                        <span class="preview-play"><span class="preview-play-icon" aria-hidden="true">▶</span> Play Mineshaft</span>
+                    </button>
+                </div>
+                <div class="preview-hint" id="preview-hint">
+                    <span>Click the preview to start the game here. The first load takes a few seconds.</span>
+                    <a href="/play">Open full page →</a>
+                </div>
+            </div>
+
+            <div class="landing-intro">
+                <span class="eyebrow">Free voxel sandbox</span>
+                <h1>Mine, build, and survive in your browser</h1>
+                <p class="lead">Mineshaft is a free voxel game that runs in your browser. Break blocks, craft tools, build a base, fight mobs, and join friends. No download, no account.</p>
+                <ul class="feature-list">
+                    <li>Free to play, no sign-up</li>
+                    <li>Single-player worlds saved in your browser</li>
+                    <li>Multiplayer servers and local network play</li>
+                    <li>Mobs, biomes, caves, the Nether, and the End</li>
+                    <li>Loads Minecraft Java Edition world saves</li>
+                    <li>Works on desktop and mobile</li>
+                </ul>
+                <div class="landing-actions">
+                    <a class="btn" href="/play">Play Mineshaft Free</a>
+                    <a class="btn btn-ghost" href="/how-to-play">How to Play</a>
+                </div>
+                <div class="hero-meta"><span>Free</span><span>No account</span><span>Desktop and mobile</span></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="landing-wrap">
+        <section class="landing-section">
+            <h2>What is Mineshaft?</h2>
+            <p>Mineshaft is a voxel sandbox. A voxel is a cube-shaped block, and the whole world is built from them: grass, stone, wood, water, and ore. You can break almost any block and place it somewhere else. That simple rule is the heart of the game.</p>
+            <p>The game runs in your browser with WebGL. You can play alone, join a server, or load a world save from your computer. Your worlds save in your browser, so you can close the tab and come back later.</p>
+            <div class="grid-2">
+                <a class="card" href="/how-to-play" style="display:block;color:inherit">
+                    <h3>How to Play</h3>
+                    <p>The first 10 minutes, controls, mining, crafting, building, and tips for new players.</p>
+                </a>
+                <a class="card" href="/crafting" style="display:block;color:inherit">
+                    <h3>Crafting Guide</h3>
+                    <p>Recipes for tools, armor, torches, beds, and more.</p>
+                </a>
+                <a class="card" href="/mobs" style="display:block;color:inherit">
+                    <h3>Mobs Guide</h3>
+                    <p>Friendly animals, hostile mobs, drops, and how to survive the night.</p>
+                </a>
+                <a class="card" href="/biomes" style="display:block;color:inherit">
+                    <h3>Biomes Guide</h3>
+                    <p>Plains, forest, desert, taiga, mountains, ocean, caves, the Nether, and the End.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="landing-section">
+            <h2 id="features">Features</h2>
+            <div class="feature-grid">
+                <div class="card">
+                    <h3>Mining and crafting</h3>
+                    <p>Dig for stone, coal, iron, gold, diamond, and redstone. Craft tools, armor, torches, beds, and building blocks at a crafting table.</p>
+                </div>
+                <div class="card">
+                    <h3>Building</h3>
+                    <p>Place and break blocks in any shape you like. Build a small shelter for the night or a full base with farms, windows, and light.</p>
+                </div>
+                <div class="card">
+                    <h3>Mobs and combat</h3>
+                    <p>Friendly animals give food, leather, and wool. Zombies, skeletons, and creepers come out at night and in dark caves. Fight with a sword and keep a light on.</p>
+                </div>
+                <div class="card">
+                    <h3>Biomes and world</h3>
+                    <p>Explore plains, forests, deserts, taiga, mountains, oceans, swamps, beaches, and caves. Build a portal to the Nether and reach the End.</p>
+                </div>
+                <div class="card">
+                    <h3>Single-player and multiplayer</h3>
+                    <p>Play alone in a world saved in your browser. Join Java servers, or open your world to friends on your network.</p>
+                </div>
+                <div class="card">
+                    <h3>Your own worlds</h3>
+                    <p>Load a Minecraft Java Edition world save from your computer. On the main menu, pick the folder button and choose the world.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-section">
+            <h2 id="snapshots">Snapshots from the game</h2>
+            <p>Here is some of what you can find in a Mineshaft world.</p>
+            <div class="snapshot-grid">
+                <figure class="snapshot">
+                    <img src="/img/hero.jpg" alt="A sunrise over a blocky voxel forest, river, and small wooden house" width="1568" height="672" loading="lazy">
+                    <figcaption>Sunrise over a forest and a wooden base.</figcaption>
+                </figure>
+                <figure class="snapshot">
+                    <img src="/img/mining.jpg" alt="A first-person view inside a torch-lit cave with diamond ore and a pickaxe" width="1392" height="752" loading="lazy">
+                    <figcaption>A torch-lit cave with diamond ore.</figcaption>
+                </figure>
+                <figure class="snapshot">
+                    <img src="/img/crafting.jpg" alt="A crafting table and a grid of tools, planks, and torches" width="1392" height="752" loading="lazy">
+                    <figcaption>Crafting tools, planks, and torches.</figcaption>
+                </figure>
+                <figure class="snapshot">
+                    <img src="/img/mobs.jpg" alt="A zombie, a skeleton, and a creeper at night in front of a wooden cabin" width="1392" height="752" loading="lazy">
+                    <figcaption>Zombies, a skeleton, and a creeper at night by a cabin.</figcaption>
+                </figure>
+                <figure class="snapshot">
+                    <img src="/img/biomes.jpg" alt="Voxel block landscape with forest, desert cacti, snowy mountains, and ocean shore" width="1392" height="752" loading="lazy">
+                    <figcaption>Desert, mountains, and ocean side by side.</figcaption>
+                </figure>
+                <figure class="snapshot">
+                    <img src="/img/game-preview.jpg" alt="A Mineshaft game view with a player, a horse, a cow, and a sandstone shore" width="1280" height="800" loading="lazy">
+                    <figcaption>A real game view: player, horse, cow, and a sandstone shore.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="landing-section">
+            <h2 id="controls">Controls</h2>
+            <p>On a computer, Mineshaft uses the classic keyboard and mouse layout. Click the game once to capture your mouse. On a phone or tablet, tap the screen to look around and use the on-screen buttons to move and act.</p>
+            <div class="grid-2 controls-grid">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Action</th><th>Keyboard and mouse</th></tr></thead>
+                        <tbody>
+                            <tr><td>Move</td><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td></tr>
+                            <tr><td>Jump</td><td><kbd>Space</kbd></td></tr>
+                            <tr><td>Sneak</td><td><kbd>Shift</kbd></td></tr>
+                            <tr><td>Sprint</td><td>Double-tap <kbd>W</kbd> or hold <kbd>Ctrl</kbd></td></tr>
+                            <tr><td>Break block</td><td>Left click and hold</td></tr>
+                            <tr><td>Place block</td><td>Right click</td></tr>
+                            <tr><td>Pick block</td><td>Middle click</td></tr>
+                            <tr><td>Open inventory</td><td><kbd>E</kbd></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Action</th><th>Keyboard and mouse</th></tr></thead>
+                        <tbody>
+                            <tr><td>Use item or eat</td><td>Right click while holding it</td></tr>
+                            <tr><td>Choose hotbar slot</td><td><kbd>1</kbd> to <kbd>9</kbd> or mouse wheel</td></tr>
+                            <tr><td>Drop item</td><td><kbd>Q</kbd></td></tr>
+                            <tr><td>Open chat or commands</td><td><kbd>T</kbd> or <kbd>/</kbd></td></tr>
+                            <tr><td>Pause menu</td><td><kbd>Esc</kbd></td></tr>
+                            <tr><td>On mobile</td><td>Tap to look, use the on-screen move pad and buttons</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="callout"><strong>Tip:</strong> On a laptop trackpad, a mouse makes building much easier. Any USB mouse works with no setup.</div>
+        </section>
+
+        <section class="landing-section faq-section">
+            <h2 id="faq">FAQ</h2>
+            <details class="faq-item">
+                <summary>Is Mineshaft free to play?</summary>
+                <p>Yes. Mineshaft is free to play in your browser. You do not need an account, a credit card, or a download.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Do I need to install anything?</summary>
+                <p>No. Open the page in a modern browser and the game loads there. If you play on a slow connection or often, open it once and the game can keep files for faster loading next time.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Does Mineshaft work on a phone?</summary>
+                <p>Yes. The game supports touch controls on phones and tablets, and keyboard and mouse on a desktop or laptop. A larger screen is easier for building.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Are my worlds saved?</summary>
+                <p>Yes. Single-player worlds are saved in your browser. You can also load a Minecraft Java Edition world save file from your computer and keep playing it here.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I play with friends?</summary>
+                <p>Yes. You can join multiplayer servers, or open your own world to other players on a local network. The single-player mode works without a connection after the first load.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Can I load my Minecraft world saves?</summary>
+                <p>Yes. Use the folder button on the main menu to open a world save from your computer. The game loads the world in your browser and saves changes to it.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Does Mineshaft work offline?</summary>
+                <p>Yes. After the game has loaded once, you can start single-player worlds without a connection. Multiplayer servers need a connection.</p>
+            </details>
+            <details class="faq-item">
+                <summary>Is Mineshaft the official Minecraft game?</summary>
+                <p>No. Mineshaft is an independent voxel game and is not made by or connected to Mojang Studios or Microsoft.</p>
+            </details>
+        </section>
+    </main>
+
+    <section class="cta-band">
+        <div class="cta-band-inner">
+            <div>
+                <h2>Ready to start digging?</h2>
+                <p>Open the game and create your first world. No download, no sign-up.</p>
+            </div>
+            <a class="btn" href="/play">Play Mineshaft Free</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <span>Mineshaft — a free voxel game in your browser.</span>
+            <nav aria-label="Footer">
+                <a href="/play">Play</a>
+                <a href="/how-to-play">How to Play</a>
+                <a href="/crafting">Crafting</a>
+                <a href="/mobs">Mobs</a>
+                <a href="/biomes">Biomes</a>
+                <a href="/news">News &amp; Guides</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+      (function () {
+        var poster = document.getElementById('preview-poster')
+        var stage = document.getElementById('preview-stage')
+        var hint = document.getElementById('preview-hint')
+        if (!poster || !stage) return
+        poster.addEventListener('click', function () {
+          var frame = document.createElement('iframe')
+          frame.src = '/play'
+          frame.title = 'Mineshaft game'
+          frame.className = 'preview-frame'
+          frame.setAttribute('allow', 'fullscreen; autoplay; gamepad; pointer-lock; clipboard-read; clipboard-write')
+          frame.setAttribute('allowfullscreen', '')
+          stage.appendChild(frame)
+          stage.classList.add('is-running')
+          poster.remove()
+          if (hint) hint.querySelector('span').textContent = 'The game is running in this preview. Click inside it to play, or open the full page.'
+          frame.addEventListener('load', function () { try { frame.focus() } catch (e) {} })
+        })
+      })()
+    </script>
+</body>
+</html>

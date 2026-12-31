@@ -372,10 +372,17 @@ const appConfig = defineConfig({
                         await prep()
                     })
                     build.onAfterBuild(async () => {
+                        // The game page lives at /play; the landing page from assets/index.html takes /.
+                        if (fs.existsSync('./dist/index.html')) {
+                            fs.renameSync('./dist/index.html', './dist/play.html')
+                        }
+                        if (!SINGLE_FILE_BUILD) {
+                            fs.copyFileSync('./assets/index.html', './dist/index.html')
+                        }
                         // Fill in the configurable site URL for SEO tags.
                         const siteUrl = (process.env.SITE_URL || 'https://mineshaft-game.vercel.app').replace(/\/$/, '')
                         const newsFiles = fs.existsSync('./dist/news') ? fs.readdirSync('./dist/news').map(f => `./dist/news/${f}`) : []
-                        for (const f of ['./dist/index.html', './dist/robots.txt', './dist/sitemap.xml', './dist/how-to-play.html', './dist/crafting.html', './dist/mobs.html', './dist/biomes.html', './dist/news.html', './dist/feed.xml', ...newsFiles]) {
+                        for (const f of ['./dist/index.html', './dist/play.html', './dist/robots.txt', './dist/sitemap.xml', './dist/how-to-play.html', './dist/crafting.html', './dist/mobs.html', './dist/biomes.html', './dist/news.html', './dist/feed.xml', ...newsFiles]) {
                             if (!fs.existsSync(f)) continue
                             const c = fs.readFileSync(f, 'utf8')
                             const n = c.replaceAll('__SITE_URL__', siteUrl)
