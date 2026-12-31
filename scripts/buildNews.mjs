@@ -197,11 +197,11 @@ const NAV_ITEMS = [
     { href: '/crafting', label: 'Crafting' },
     { href: '/mobs', label: 'Mobs' },
     { href: '/biomes', label: 'Biomes' },
-    { href: '/news', label: 'News' },
+    { href: '/news', label: 'News & Guides', navClass: 'nav-news active' },
 ]
 
 function siteHeader() {
-    const nav = NAV_ITEMS.map(i => `<a href="${i.href}"${i.label === 'News' ? ' class="active"' : ''}>${i.label}</a>`).join('\n                ')
+    const nav = NAV_ITEMS.map(i => `<a href="${i.href}"${i.navClass ? ` class="${i.navClass}"` : ''}>${i.label}</a>`).join('\n                ')
     return `<header class="site-header">
         <div class="header-inner">
             <a class="brand" href="/"><img src="/favicon.png" alt="" width="32" height="32">Mineshaft</a>
