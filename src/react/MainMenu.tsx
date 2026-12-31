@@ -183,6 +183,12 @@ const MainMenuBase = ({
           />
         </div>
         <Button
+          data-test-id='news-button'
+          onClick={() => openURL('/news')}
+        >
+          News &amp; Guides
+        </Button>
+        <Button
           onClick={optionsAction}
         >
           Options

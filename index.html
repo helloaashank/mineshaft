@@ -33,6 +33,7 @@
         <div class="initial-loader-content" style="display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1;">
           <div class="initial-loader-loading-title">Loading...</div>
           <div class="initial-loader-loading-subtitle">A true Mineshaft client in your browser!</div>
+          <a class="initial-loader-news" href="/news">News &amp; guides →</a>
         </div>
         <div class="initial-loader-error" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; z-index: 2;">
           <h1 class="initial-loader-error-title">Failed to load</h1>
@@ -169,6 +170,22 @@
         margin-top: 8px;
         text-align: center;
         text-shadow: 2px 2px #000000;
+      }
+      .initial-loader-news {
+        color: white;
+        font-family: ui-monospace, 'Courier New', monospace;
+        font-weight: 600;
+        font-size: calc(var(--font-size) * 0.62);
+        margin-top: 18px;
+        padding: 8px 18px;
+        background: rgba(0, 0, 0, 0.55);
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        text-decoration: none;
+        text-shadow: 2px 2px #000000;
+      }
+      .initial-loader-news:hover {
+        background: rgba(63, 191, 127, 0.35);
+        border-color: rgba(111, 240, 168, 0.8);
       }
       .initial-loader-error-title {
         color: #ff6b6b;
