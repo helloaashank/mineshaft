@@ -9,6 +9,7 @@ import * as framerMotion from 'framer-motion'
 import * as fileSize from 'filesize'
 import classNames from 'classnames'
 import { gt } from 'semver'
+import JSZip from 'jszip'
 import { proxy } from 'valtio'
 import { options } from './optionsStorage'
 import { appStorage } from './react/appStorageProvider'
@@ -134,6 +135,8 @@ export interface McraftRepoFile {
 }
 export interface Repository extends McraftRepoFile {
   url: string
+  /** the raw folder URL that served mcraft-repo.json (used to download the mod files) */
+  rawBaseUrl?: string
 }
 
 export interface ClientMod {
@@ -432,11 +435,61 @@ export const modsErrors = proxy({} as Record<string, string[]>)
 export const hadReactUiRegistered = proxy({ state: false })
 export const hadModsActivated = proxy({ state: false })
 
+const stripTrailingSlash = (url: string) => url.replace(/\/+$/, '')
+
+/**
+ * Raw base URLs (the folder that holds mcraft-repo.json and the mod folders) for what the player typed:
+ * GitHub slug (`owner/repo`), GitHub page link (with optional /tree/branch/subfolder), raw.githubusercontent.com link or any https folder.
+ */
+export const getRepoBaseUrlCandidates = (input: string): string[] => {
+  const raw = input.trim()
+  if (!raw) return []
+  if (raw.startsWith('//')) return getRepoBaseUrlCandidates(`https:${raw}`)
+  if (/^https?:\/\//i.test(raw)) {
+    let parsed: URL
+    try {
+      parsed = new URL(raw)
+    } catch {
+      return []
+    }
+    if (parsed.hostname === 'github.com' || parsed.hostname === 'www.github.com') {
+      const parts = parsed.pathname.split('/').filter(Boolean)
+      const [owner, repo, kind, ...rest] = parts
+      if (!owner || !repo) return []
+      if (kind === 'tree' || kind === 'blob') {
+        const branch = rest[0]
+        const subPath = rest.slice(1).filter(part => part !== 'mcraft-repo.json').join('/')
+        return branch ? [`https://raw.githubusercontent.com/${owner}/${repo}/${branch}${subPath ? `/${subPath}` : ''}`] : []
+      }
+      // repository page: try the default branches
+      return [
+        `https://raw.githubusercontent.com/${owner}/${repo}/main`,
+        `https://raw.githubusercontent.com/${owner}/${repo}/master`,
+      ]
+    }
+    let url = stripTrailingSlash(raw)
+    if (url.endsWith('/mcraft-repo.json')) {
+      url = url.slice(0, -'/mcraft-repo.json'.length)
+    } else if (url.toLowerCase().endsWith('.json')) {
+      // a direct link to the repository file
+      return [url]
+    }
+    return [url]
+  }
+  const parts = raw.split('/').filter(Boolean)
+  if (parts.length >= 2) {
+    const [owner, repo, ...rest] = parts
+    const suffix = rest.length ? `/${rest.join('/')}` : ''
+    return [
+      `https://raw.githubusercontent.com/${owner}/${repo}/main${suffix}`,
+      `https://raw.githubusercontent.com/${owner}/${repo}/master${suffix}`,
+    ]
+  }
+  return []
+}
+
 const normalizeRepoUrl = (url: string) => {
-  if (url.startsWith('https://')) return url
-  if (url.startsWith('http://')) return url
-  if (url.startsWith('//')) return `https:${url}`
-  return `https://raw.githubusercontent.com/${url}/master`
+  return getRepoBaseUrlCandidates(url)[0] ?? stripTrailingSlash(url)
 }
 
 const installOrUpdateMod = async (repo: Repository, mod: ClientModDefinition, activate = true, progress?: ProgressReporter) => {
@@ -448,7 +501,8 @@ const installOrUpdateMod = async (repo: Repository, mod: ClientModDefinition, ac
       for (const urlTemplate of urls) {
         const modNameOnly = mod.name.split('.').pop()
         const modFolder = repo.prefix === false ? modNameOnly : typeof repo.prefix === 'string' ? `${repo.prefix}/${modNameOnly}` : mod.name
-        const url = new URL(`${modFolder}/${urlTemplate}`, normalizeRepoUrl(repo.url).replace(/\/$/, '') + '/').href
+        const repoBaseUrl = stripTrailingSlash(repo.rawBaseUrl ?? normalizeRepoUrl(repo.url))
+        const url = new URL(`${modFolder}/${urlTemplate}`, repoBaseUrl + '/').href
         // eslint-disable-next-line no-useless-catch
         try {
           const response = await fetch(url)
@@ -527,33 +581,73 @@ const checkRepositoryUpdates = async (repo: Repository) => {
 
 }
 
-export const fetchRepository = async (urlOriginal: string, url: string, hasMirrors = false) => {
-  const fetchUrl = normalizeRepoUrl(url).replace(/\/$/, '') + '/mcraft-repo.json'
-  try {
-    const response = await fetch(fetchUrl).then(async res => res.json())
-    if (!response.packages) throw new Error(`No packages field in the response json of the repository: ${fetchUrl}`)
-    response.autoUpdateOverride = (await getRepository(urlOriginal))?.autoUpdateOverride
-    response.url = urlOriginal
-    void saveRepository(response)
-    modsReactiveUpdater.counter++
-    return true
-  } catch (e) {
-    console.warn(`Error fetching repository (trying other mirrors) ${url}:`, e)
-    return false
+export const lastRepositoryError = proxy({ message: '' })
+
+export const fetchRepository = async (urlOriginal: string, url?: string, hasMirrors = false) => {
+  const candidates = [...new Set([
+    ...(url && url !== urlOriginal ? getRepoBaseUrlCandidates(url) : []),
+    ...(url && url !== urlOriginal ? getRepoBaseUrlCandidates(urlOriginal) : []),
+    ...getRepoBaseUrlCandidates(url ?? urlOriginal),
+  ])]
+  const errors: string[] = []
+  for (const base of candidates) {
+    const fetchUrl = base.toLowerCase().endsWith('.json') ? base : `${base}/mcraft-repo.json`
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      const res = await fetch(fetchUrl, { cache: 'no-store' })
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`)
+      // eslint-disable-next-line no-await-in-loop
+      const text = await res.text()
+      let data: any
+      try {
+        data = JSON.parse(text)
+      } catch {
+        throw new Error('the file is not valid JSON')
+      }
+      if (!data || !Array.isArray(data.packages)) throw new Error('it has no packages list')
+      const rawBaseUrl = fetchUrl.toLowerCase().endsWith('/mcraft-repo.json')
+        ? fetchUrl.slice(0, -'/mcraft-repo.json'.length)
+        : fetchUrl.slice(0, fetchUrl.lastIndexOf('/'))
+      // eslint-disable-next-line no-await-in-loop
+      const existing = await getRepository(urlOriginal)
+      const repository: Repository = {
+        ...data,
+        url: urlOriginal,
+        rawBaseUrl,
+        autoUpdateOverride: existing?.autoUpdateOverride ?? data.autoUpdateOverride,
+      }
+      // eslint-disable-next-line no-await-in-loop
+      await saveRepository(repository)
+      modsReactiveUpdater.counter++
+      lastRepositoryError.message = ''
+      return true
+    } catch (e) {
+      errors.push(`${fetchUrl} (${e instanceof Error ? e.message : String(e)})`)
+    }
   }
+  lastRepositoryError.message = errors.at(-1) ?? 'The link is not a repository link'
+  console.warn(`Error fetching repository (trying other mirrors) ${urlOriginal}:`, errors)
+  return false
 }
 
 export const fetchAllRepositories = async () => {
   const repositories = await getAllRepositories()
+  let allOk = true
   await Promise.all(repositories.map(async (repo) => {
     const allUrls = [repo.url, ...(repo.mirrorUrls || [])]
+    let ok = false
     for (const [i, url] of allUrls.entries()) {
       const isLast = i === allUrls.length - 1
 
-      if (await fetchRepository(repo.url, url, !isLast)) break
+      if (await fetchRepository(repo.url, url, !isLast)) {
+        ok = true
+        break
+      }
     }
+    if (!ok) allOk = false
   }))
   appStorage.modsAutoUpdateLastCheck = Date.now()
+  return allOk
 }
 
 const checkModsUpdates = async () => {
@@ -636,7 +730,11 @@ export const getAllModsDisplayList = async () => {
   const mapMods = (mapMods: ClientMod[]) => mapMods.map(mod => ({
     ...mod,
     installed: installedMods.find(m => m.name === mod.name),
-    activated: !!window.loadedMods?.[mod.name],
+    activated: !!window.loadedMods?.[mod.name] || (() => {
+      const installed = installedMods.find(m => m.name === mod.name)
+      // a world plugin (serverPlugin) mod has no client code to load: it is active when it is enabled
+      return !!installed && installed.enabled !== false && !!installed.serverPlugin && !installed.scriptMainUnstable && !installed.stylesGlobal && !installed.threeJsBackend
+    })(),
     installedVersion: installedMods.find(m => m.name === mod.name)?.version,
     canBeActivated: mod.scriptMainUnstable || mod.stylesGlobal,
   }))
@@ -668,12 +766,15 @@ export const addRepositoryAction = async () => {
   const { url } = await showInputsModal('Add repository', {
     url: {
       type: 'text',
-      label: 'Repository URL or slug',
+      label: 'Repository URL or slug (needs mcraft-repo.json)',
       placeholder: 'github-owner/repo-name',
     },
   })
   if (!url) return
-  await fetchRepository(url, url)
+  const ok = await fetchRepository(url.trim(), url.trim())
+  if (!ok) {
+    showNotification('Could not add repository', `Check the link. It must point to a folder with mcraft-repo.json. ${lastRepositoryError.message}`, true)
+  }
 }
 
 export const getServerPlugin = async (plugin: string) => {
@@ -690,8 +791,241 @@ export const getServerPlugin = async (plugin: string) => {
 
 export const getAvailableServerPlugins = async () => {
   const mods = await getAllMods()
-  return mods.filter(mod => mod.serverPlugin)
+  return mods.filter(mod => mod.serverPlugin && mod.enabled !== false)
 }
+
+// #region Local mod import
+
+const LOCAL_MOD_FILE_NAMES = {
+  scriptMainUnstable: ['mainUnstable.js', 'mainUnstable.mjs'],
+  stylesGlobal: ['global.css'],
+  threeJsBackend: ['three.js'],
+  serverPlugin: ['serverPlugin.js'],
+} as const
+
+interface LocalModContents {
+  scriptMainUnstable?: string
+  stylesGlobal?: string
+  threeJsBackend?: string
+  serverPlugin?: string
+}
+
+const hasModContent = (contents: LocalModContents) => Object.values(contents).some(Boolean)
+
+const localModName = (name: string) => {
+  const base = name
+    .replace(/\.(zip|js|mjs|json|css)$/i, '')
+    .replace(/\\/g, '/')
+    .split('/')
+    .filter(part => part && part !== '.' && part !== '..')
+    .join('.')
+    .replace(/[^a-zA-Z0-9_.-]+/g, '-')
+    .replace(/^\.+|\.+$/g, '')
+  return `local.${base || 'mod'}`
+}
+
+const buildLocalMod = (mod: Partial<ClientMod> & { name: string }, contents: LocalModContents): ClientMod => ({
+  name: mod.name,
+  version: mod.version || '1.0.0',
+  enabled: true,
+  description: mod.description || 'Local mod',
+  author: mod.author || 'Local',
+  section: mod.section,
+  scriptMainUnstable: contents.scriptMainUnstable,
+  stylesGlobal: contents.stylesGlobal,
+  threeJsBackend: contents.threeJsBackend,
+  serverPlugin: contents.serverPlugin,
+  settings: mod.settings,
+  actionsMain: mod.actionsMain,
+})
+
+const assertBrowserModScript = (contents: LocalModContents) => {
+  if (contents.scriptMainUnstable && !/export\s+(default|\{)/.test(contents.scriptMainUnstable)) {
+    throw new Error('The JavaScript file is not a browser mod: it must have "export default" (a browser mod script, not a Minecraft .jar mod).')
+  }
+}
+
+const modContentsFromJson = (data: Record<string, any>): LocalModContents => ({
+  scriptMainUnstable: typeof data.scriptMainUnstable === 'string' ? data.scriptMainUnstable : undefined,
+  stylesGlobal: typeof data.stylesGlobal === 'string' ? data.stylesGlobal : undefined,
+  threeJsBackend: typeof data.threeJsBackend === 'string' ? data.threeJsBackend : undefined,
+  serverPlugin: typeof data.serverPlugin === 'string' ? data.serverPlugin : undefined,
+})
+
+const readModsFromZip = async (file: File): Promise<ClientMod[]> => {
+  const zip = await JSZip.loadAsync(file)
+  const filePaths = Object.entries(zip.files)
+    .filter(([path, entry]) => !entry.dir && !path.startsWith('__MACOSX/') && !path.split('/').pop()!.startsWith('.'))
+    .map(([path]) => path)
+  const readText = async (path: string) => zip.file(path)?.async('string')
+  const readDirContents = async (dir: string): Promise<LocalModContents> => {
+    const prefix = dir ? `${dir}/` : ''
+    const contents: LocalModContents = {}
+    for (const [key, names] of Object.entries(LOCAL_MOD_FILE_NAMES) as Array<[keyof LocalModContents, readonly string[]]>) {
+      for (const fileName of names) {
+        // eslint-disable-next-line no-await-in-loop
+        const text = await readText(`${prefix}${fileName}`)
+        if (text !== undefined) {
+          contents[key] = text
+          break
+        }
+      }
+    }
+    return contents
+  }
+  const readMeta = async (dir: string): Promise<Partial<ClientMod>> => {
+    const prefix = dir ? `${dir}/` : ''
+    for (const name of ['mod.json', 'mcraft-mod.json']) {
+      // eslint-disable-next-line no-await-in-loop
+      const text = await readText(`${prefix}${name}`)
+      if (text === undefined) continue
+      try {
+        const parsed = JSON.parse(text)
+        if (parsed && typeof parsed === 'object') return parsed
+      } catch { }
+    }
+    return {}
+  }
+
+  // a downloaded mod repository: mcraft-repo.json plus the mod folders
+  const repoJsonPath = filePaths
+    .filter(path => path.split('/').pop()!.toLowerCase() === 'mcraft-repo.json')
+    .sort((a, b) => a.split('/').length - b.split('/').length)[0]
+  if (repoJsonPath) {
+    try {
+      const repoData = JSON.parse((await readText(repoJsonPath))!)
+      const repoDir = repoJsonPath.includes('/') ? repoJsonPath.slice(0, repoJsonPath.lastIndexOf('/')) : ''
+      const packages: ClientModDefinition[] = Array.isArray(repoData?.packages) ? repoData.packages : []
+      const mods: ClientMod[] = []
+      for (const pkg of packages) {
+        if (!pkg?.name) continue
+        const modNameOnly = pkg.name.split('.').pop()
+        const folder = repoData.prefix === false ? modNameOnly : typeof repoData.prefix === 'string' ? `${repoData.prefix}/${modNameOnly}` : pkg.name
+        const pkgDir = [repoDir, folder].filter(Boolean).join('/')
+        // eslint-disable-next-line no-await-in-loop
+        const contents = await readDirContents(pkgDir)
+        if (!hasModContent(contents)) continue
+        mods.push(buildLocalMod(pkg, contents))
+      }
+      if (mods.length) return mods
+    } catch {
+      // not a repository file: try the plain mod folder below
+    }
+  }
+
+  // a mod folder: mainUnstable.js and the other mod files in the zip root or inside a folder
+  const modFileNames = Object.values(LOCAL_MOD_FILE_NAMES).flat() as readonly string[]
+  const dirsWithModFiles = [...new Set(
+    filePaths
+      .filter(path => modFileNames.includes(path.split('/').pop()!))
+      .map(path => path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '')
+  )].sort((a, b) => a.split('/').filter(Boolean).length - b.split('/').filter(Boolean).length)
+  const modDir = dirsWithModFiles[0]
+  if (modDir !== undefined) {
+    const contents = await readDirContents(modDir)
+    const meta = await readMeta(modDir)
+    const folderName = modDir.split('/').filter(Boolean).pop() || file.name
+    assertBrowserModScript(contents)
+    if (!hasModContent(contents)) throw new Error('The mod folder in this zip has no mod files')
+    return [buildLocalMod({ ...meta, name: localModName(meta.name || folderName) }, contents)]
+  }
+
+  // a zip with one .js / .mjs script
+  const jsPaths = filePaths.filter(path => /\.(js|mjs)$/i.test(path))
+  if (jsPaths.length === 1) {
+    const contents = { scriptMainUnstable: await readText(jsPaths[0]) }
+    assertBrowserModScript(contents)
+    return [buildLocalMod({ name: localModName(jsPaths[0].split('/').pop()!) }, contents)]
+  }
+  return []
+}
+
+/** imports a mod from a local file: a .zip mod folder (or repository zip), a .js browser mod script, .css or .json */
+export const importLocalModFromFile = async (file: File): Promise<ClientMod[]> => {
+  const lowerName = file.name.toLowerCase()
+  let mods: ClientMod[] = []
+  if (lowerName.endsWith('.zip')) {
+    mods = await readModsFromZip(file)
+  } else if (lowerName.endsWith('.js') || lowerName.endsWith('.mjs')) {
+    const scriptMainUnstable = await file.text()
+    if (!scriptMainUnstable.trim()) throw new Error('The file is empty')
+    assertBrowserModScript({ scriptMainUnstable })
+    mods = [buildLocalMod({ name: localModName(file.name) }, { scriptMainUnstable })]
+  } else if (lowerName.endsWith('.css')) {
+    mods = [buildLocalMod({ name: localModName(file.name) }, { stylesGlobal: await file.text() })]
+  } else if (lowerName.endsWith('.json')) {
+    const data = JSON.parse(await file.text())
+    if (Array.isArray(data?.packages)) {
+      for (const pkg of data.packages as ClientModDefinition[]) {
+        if (!pkg?.name) continue
+        const contents = modContentsFromJson(pkg as Record<string, any>)
+        assertBrowserModScript(contents)
+        if (hasModContent(contents)) mods.push(buildLocalMod(pkg, contents))
+      }
+    } else if (data && typeof data === 'object') {
+      const contents = modContentsFromJson(data)
+      assertBrowserModScript(contents)
+      if (hasModContent(contents)) mods = [buildLocalMod({ ...data, name: localModName(data.name || file.name) }, contents)]
+    }
+    if (!mods.length) throw new Error('No browser mod code found in this JSON file. Use a .zip mod folder or a .js browser mod script.')
+  } else {
+    throw new Error('Unsupported file. Use a .zip mod folder, a .js browser mod script or a .json mod file.')
+  }
+  if (!mods.length) {
+    throw new Error('No browser mod found in this file. A browser mod has mainUnstable.js, global.css, three.js or serverPlugin.js. Minecraft .jar mods cannot run in the browser.')
+  }
+  for (const mod of mods) {
+    // eslint-disable-next-line no-await-in-loop
+    await saveClientModData(mod)
+    if (window.loadedMods?.[mod.name]) {
+      modsWaitingReloadStatus[mod.name] = true
+    } else {
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        await activateMod(mod, 'local-import')
+      } catch (err) {
+        modsErrors[mod.name] ??= []
+        modsErrors[mod.name].push(`local import: ${String(err)}`)
+        console.error(`Error activating local mod ${mod.name}:`, err)
+      }
+    }
+  }
+  modsReactiveUpdater.counter++
+  return mods
+}
+
+const pickLocalModFile = () => new Promise<File | undefined>((resolve) => {
+  const input = document.createElement('input')
+  input.type = 'file'
+  input.accept = '.zip,.js,.mjs,.json,.css'
+  input.style.position = 'fixed'
+  input.style.left = '-9999px'
+  input.addEventListener('change', () => {
+    resolve(input.files?.[0])
+    input.remove()
+  })
+  input.addEventListener('cancel', () => {
+    resolve(undefined)
+    input.remove()
+  })
+  document.body.appendChild(input)
+  input.click()
+})
+
+export const importLocalModAction = async () => {
+  const file = await pickLocalModFile()
+  if (!file) return
+  try {
+    const mods = await importLocalModFromFile(file)
+    const needsReload = mods.some(mod => modsWaitingReloadStatus[mod.name])
+    showNotification('Local mod imported', `${mods.map(mod => mod.name).join(', ')} ${mods.length === 1 ? 'is' : 'are'} enabled.${needsReload ? ' Reload the page to apply the change to the running game.' : ''}`)
+  } catch (err) {
+    console.error(err)
+    showNotification('Could not import local mod', err instanceof Error ? err.message : String(err), true)
+  }
+}
+
+// #endregion
 
 window.inspectInstalledMods = getAllMods
 

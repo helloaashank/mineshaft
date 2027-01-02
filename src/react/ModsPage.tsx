@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo, useRef } from 'react'
 import { useSnapshot } from 'valtio'
 import { openURL } from 'minecraft-renderer/src/lib/simpleUtils'
-import { addRepositoryAction, setEnabledModAction, getAllModsDisplayList, installModByName, selectAndRemoveRepository, uninstallModAction, fetchAllRepositories, modsReactiveUpdater, modsErrors, fetchRepository, getModModifiableFields, saveClientModData, getAllModsModifiableFields, callMethodAction } from '../clientMods'
+import { addRepositoryAction, setEnabledModAction, getAllModsDisplayList, installModByName, selectAndRemoveRepository, uninstallModAction, fetchAllRepositories, modsReactiveUpdater, modsErrors, fetchRepository, getModModifiableFields, saveClientModData, getAllModsModifiableFields, callMethodAction, importLocalModAction, lastRepositoryError } from '../clientMods'
 import { createNotificationProgressReporter, ProgressReporter } from '../core/progressReporter'
 import { hideModal } from '../globalState'
 import { useIsModalActive } from './utilsApp'
@@ -16,6 +16,8 @@ import { usePassesScaledDimensions } from './UIProvider'
 import { appStorage } from './appStorageProvider'
 
 type ModsData = Awaited<ReturnType<typeof getAllModsDisplayList>>
+
+let defaultRepoErrorShown = false
 
 const ModListItem = ({
   mod,
@@ -311,18 +313,26 @@ export default () => {
 
   useEffect(() => {
     if (isModalActive) {
-      if (appStorage.firstModsPageVisit) {
-        appStorage.firstModsPageVisit = false
-        const defaultRepo = '__GAME_ORG__/mineshaft-mods'
-        void fetchRepository(defaultRepo, defaultRepo)
-      }
-      void getAllModsDisplayList().then(mods => {
+      appStorage.firstModsPageVisit = false
+      void (async () => {
+        // the official browser mods repository (mcraft-repo.json); the player can add more or remove it
+        const defaultRepo = 'zardoy/mcraft-client-mods'
+        if (!appStorage.defaultModsRepoChecked) {
+          const ok = await fetchRepository(defaultRepo, defaultRepo)
+          if (ok) {
+            appStorage.defaultModsRepoChecked = true
+          } else if (!defaultRepoErrorShown) {
+            defaultRepoErrorShown = true
+            showNotification('Could not load the default mod repository', lastRepositoryError.message || 'Check your connection, then add it again in Manage repositories.', true)
+          }
+        }
+        const mods = await getAllModsDisplayList()
         setModsData(mods)
         // Update selected mod index if needed
-        if (selectedModIndex !== null && selectedModIndex < allModsArray.length) {
+        if (selectedModIndex !== null && selectedModIndex < mods.repos.reduce((acc, repo) => acc + repo.packages.length, 0) + mods.modsWithoutRepos.length) {
           setSelectedModIndex(selectedModIndex)
         }
-      })
+      })()
     }
   }, [isModalActive, counter])
 
@@ -399,10 +409,16 @@ export default () => {
           title={showOnlyEnabled ? 'Show all mods' : showOnlyInstalled ? 'Show enabled mods' : 'Show installed mods'}
         />
         <Button
+          onClick={() => { void importLocalModAction() }}
+          icon={pixelartIcons['upload']}
+          title="Import local mod (.zip, .js)"
+        />
+        <Button
           onClick={async () => {
             // const refreshButton = `Refresh repositories (last update)`
             const refreshButton = `Refresh repositories`
-            const choice = await showOptionsModal(`Manage repositories (${modsData?.repos.length ?? '-'} repos)`, ['Add repository', 'Remove repository', refreshButton])
+            const localImportButton = 'Import local mod (.zip, .js)'
+            const choice = await showOptionsModal(`Manage repositories (${modsData?.repos.length ?? '-'} repos)`, ['Add repository', 'Remove repository', localImportButton, refreshButton])
             switch (choice) {
               case 'Add repository': {
                 await addRepositoryAction()
@@ -412,8 +428,13 @@ export default () => {
                 await selectAndRemoveRepository()
                 break
               }
+              case localImportButton: {
+                await importLocalModAction()
+                break
+              }
               case refreshButton: {
-                await fetchAllRepositories()
+                const ok = await fetchAllRepositories()
+                if (!ok) showNotification('Could not refresh repositories', lastRepositoryError.message || 'Check your connection and the repository link.', true)
                 break
               }
               case undefined:

@@ -509,11 +509,12 @@ export async function connect (connectOptions: ConnectOptions) {
       // Client (class) of flying-squid (in server/login.js of mc-protocol): onLogin handler: skip most logic & go to loginClient() which assigns uuid and sends 'success' back to client (onLogin handler) and emits 'login' on the server (login.js in flying-squid handler)
       // flying-squid: 'login' -> player.login -> now sends 'login' event to the client (handled in many plugins in mineflayer) -> then 'update_health' is sent which emits 'spawn' in mineflayer
 
+      // the Mods page "Try in blank world" button opens ?sp=1&serverPlugin=<name>: put the plugin into a temporary world
       const serverPlugins = new URLSearchParams(location.search).getAll('serverPlugin')
-      if (serverPlugins.length > 0 && !serverOptions.worldFolder) {
+      if (serverPlugins.length > 0 && appQueryParams.sp === '1') {
         console.log('Placing server plugins', serverPlugins)
 
-        serverOptions.worldFolder ??= '/temp'
+        serverOptions.worldFolder = '/temp'
         await loadPluginsIntoWorld('/temp', serverPlugins)
 
         console.log('Server plugins placed')

@@ -54,6 +54,7 @@ type StorageData = {
   serversList: StoreServerItem[] | undefined
   modsAutoUpdateLastCheck: number | undefined
   firstModsPageVisit: boolean
+  defaultModsRepoChecked: boolean
   iframeConsents: string[] | undefined
 }
 
@@ -217,6 +218,7 @@ const defaultStorageData: StorageData = {
   serversList: undefined,
   modsAutoUpdateLastCheck: undefined,
   firstModsPageVisit: true,
+  defaultModsRepoChecked: false,
   iframeConsents: undefined,
 }
 
